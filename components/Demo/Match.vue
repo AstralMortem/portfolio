@@ -1,36 +1,34 @@
 <template>
-  <figure class="rounded-2xl border border-default bg-elevated/50 p-5 shadow-xl shadow-black/5 sm:p-6">
-    <p class="font-semibold text-highlighted">{{ $t('match.title') }}</p>
+  <figure class="bg-[#101114] p-5 text-[#f2f3f5] sm:p-8">
+    <p class="display text-3xl sm:text-4xl">{{ $t('match.title') }}</p>
 
-    <div class="mt-3 flex flex-wrap gap-2" role="group" :aria-label="$t('match.pick')">
-      <UButton
-        v-for="request in requests" :key="request.id" :label="$t(`match.use.${request.id}`)" size="sm"
-        :variant="request.id === selected.id ? 'solid' : 'outline'" :color="request.id === selected.id ? 'primary' : 'neutral'"
-        :aria-pressed="request.id === selected.id" @click="select(request)"/>
+    <div class="mt-5 flex flex-wrap gap-x-6 gap-y-1" role="group" :aria-label="$t('match.pick')">
+      <button
+        v-for="request in requests" :key="request.id" type="button" class="cursor-pointer py-1" :class="request.id === selected.id ? 'link font-bold' : 'opacity-75 hover:opacity-100'"
+        :aria-pressed="request.id === selected.id" @click="select(request)">{{ $t(`match.use.${request.id}`) }}</button>
     </div>
 
-    <p class="mt-4 rounded-lg bg-default px-3 py-2.5 font-mono text-xs leading-relaxed text-toned sm:text-sm">
+    <p class="mt-4 text-base sm:text-lg">
       {{ $t('match.line', { use: $t(`match.use.${selected.use}`).toLowerCase(), lumens: number(selected.lumens), cct: selected.cct }) }}
       <label class="whitespace-nowrap">
         <span class="sr-only">{{ $t('match.protection') }}</span>
-        <select v-model.number="ip" class="cursor-pointer rounded border border-accented bg-elevated px-1 py-0.5 font-semibold text-primary">
+        <select v-model.number="ip" class="cursor-pointer bg-signal px-2 py-0.5 font-bold text-[#101114]">
           <option v-for="value in [20, 44, 54, 65, 66]" :key="value" :value="value">IP{{ value }}</option>
         </select>
       </label>
     </p>
 
-    <TransitionGroup tag="ol" name="rank" class="relative mt-4 space-y-2" aria-live="polite">
-      <li v-for="(match, i) in matches" :key="match.product.sku" class="rounded-lg border bg-default p-3 transition-colors" :class="i === 0 && !match.rejected ? 'border-primary' : 'border-default'">
+    <TransitionGroup tag="ol" name="rank" class="relative mt-5" aria-live="polite">
+      <li v-for="match in matches" :key="match.product.sku" class="border-t border-white/25 py-3">
         <div class="flex items-baseline justify-between gap-3">
-          <span class="font-mono text-sm font-semibold text-highlighted">{{ match.product.sku }}</span>
-          <span class="font-mono text-sm" :class="match.rejected ? 'text-error' : 'text-highlighted'">{{ match.rejected ? $t('match.rejected') : `${match.score} / 100` }}</span>
+          <span class="text-xl font-semibold">{{ match.product.sku }}</span>
+          <span class="display text-4xl tabular-nums" :class="{ 'text-signal': match.rejected }">{{ match.rejected ? $t('match.rejected') : match.score }}</span>
         </div>
-        <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-accented/60" aria-hidden="true">
-          <div class="h-full origin-left rounded-full bg-primary transition-transform duration-700 ease-out motion-reduce:transition-none" :style="{ transform: `scaleX(${match.score / 100})` }"/>
+        <div class="mt-1 h-1 bg-white/15" aria-hidden="true">
+          <div class="h-full origin-left bg-white transition-transform duration-700 ease-heavy" :style="{ transform: `scaleX(${match.score / 100})` }"/>
         </div>
-        <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
-          <li v-for="reason in match.reasons" :key="reason.key" class="inline-flex items-center gap-1">
-            <UIcon :name="reason.ok ? 'mdi:check' : 'mdi:close'" :class="reason.ok ? 'text-success' : 'text-error'"/>
+        <ul class="mt-2 flex flex-wrap gap-x-4 text-sm">
+          <li v-for="reason in match.reasons" :key="reason.key" :class="reason.ok ? 'opacity-80' : 'text-signal line-through'">
             <span class="sr-only">{{ reason.ok ? $t('match.fits') : $t('match.differs') }}</span>
             {{ $t(`match.reason.${reason.key}`, { have: number(reason.have, reason.key) }) }}
           </li>
@@ -38,9 +36,7 @@
       </li>
     </TransitionGroup>
 
-    <figcaption class="mt-4 text-sm text-muted">
-      {{ $t('match.caption') }} <slot/>
-    </figcaption>
+    <figcaption class="border-t border-white/25 pt-4 text-sm opacity-80">{{ $t('match.caption') }}</figcaption>
   </figure>
 </template>
 

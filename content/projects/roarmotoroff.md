@@ -5,6 +5,8 @@ date: 2026-12-25
 preview: /images/projects/roarmotoroff/preview.png
 kind: client
 order: 4
+color: "#c4161c"
+ink: light
 gallery: [/images/projects/roarmotoroff/1.png, /images/projects/roarmotoroff/2.png, /images/projects/roarmotoroff/4.png, /images/projects/roarmotoroff/3.png]
 stack: [django, drf, python, postgresql, redis, celery, nuxtjs, typescript, tailwindcss, docker, github actions, opentelemetry]
 category: E-commerce

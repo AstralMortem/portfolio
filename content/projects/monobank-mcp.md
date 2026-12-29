@@ -4,6 +4,8 @@ description: Connects AI assistants to a monobank account and to the bank's offi
 date: 2026-12-28
 kind: product
 order: 7
+color: "#141414"
+ink: light
 stack: [python, mcp servers, rag and vector search, sqlite, docker]
 repoUrl: https://github.com/AstralMortem/monobank-mcp
 category: AI integration

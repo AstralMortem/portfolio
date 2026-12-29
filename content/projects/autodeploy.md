@@ -4,6 +4,8 @@ description: A self-hosted Heroku-style platform. Connect a GitHub repository, a
 date: 2026-12-29
 kind: product
 order: 6
+color: "#8d93ff"
+ink: dark
 preview: /images/projects/autodeploy/deployments.webp
 demoData: true
 gallery: [/images/projects/autodeploy/deployments.webp, /images/projects/autodeploy/log.webp, /images/projects/autodeploy/overview.webp, /images/projects/autodeploy/catalog.webp]

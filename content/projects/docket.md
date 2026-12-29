@@ -4,6 +4,8 @@ description: SaaS where each company designs its own forms, departments and appr
 date: 2026-12-29
 kind: product
 order: 5
+color: "#1e3a5f"
+ink: light
 preview: /images/projects/docket/overview.webp
 demoData: true
 gallery: [/images/projects/docket/requests.webp, /images/projects/docket/request.webp, /images/projects/docket/workflow.webp, /images/projects/docket/form.webp]

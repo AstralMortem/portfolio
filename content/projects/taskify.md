@@ -5,6 +5,8 @@ date: 2025-05-15
 preview: /images/projects/taskify/preview.svg
 kind: product
 order: 9
+color: "#9cc4ff"
+ink: dark
 stack: [fastapi, python, postgresql, aws s3, nuxtjs, typescript, tailwindcss]
 repoUrl: https://github.com/AstralMortem/Taskify
 gallery: [/images/projects/taskify/1.png, /images/projects/taskify/2.png, /images/projects/taskify/4.png, /images/projects/taskify/3.png]

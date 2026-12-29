@@ -2,107 +2,210 @@
 @import "@nuxt/ui";
 @plugin "@tailwindcss/typography";
 
-/* All three fonts have Ukrainian letters. */
-@theme static {
-  --font-sans: 'Onest', sans-serif;
-  --font-display: 'Geologica', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+/* Variable weight, because the headline changes it letter by letter. SIL Open Font License.
+   In the Cyrillic files the default letters are the Ukrainian shapes; the original defaults to Bulgarian ones. */
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  src: url('/fonts/sofia-sans-extra-condensed-cyrillic.woff2') format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  src: url('/fonts/sofia-sans-extra-condensed-latin.woff2') format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url('/fonts/sofia-sans-cyrillic.woff2') format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url('/fonts/sofia-sans-latin.woff2') format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme static {
+  --font-sans: 'Sofia Sans', sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed', 'Sofia Sans', sans-serif;
+  --color-signal: #ff5226;
+  --ease-heavy: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* The pages are neutral. Colour comes from the projects and one signal orange. */
 :root {
-  --ui-primary: var(--ui-color-primary-700);
-  --ui-success: var(--ui-color-success-700);
-  --ui-error: var(--ui-color-error-600);
+  --ui-radius: 0;
+  --ui-bg: #e9ebee;
+  --ui-bg-muted: #dfe2e6;
+  --ui-bg-elevated: #d5d9de;
+  --ui-bg-accented: #c3c8cf;
+  --ui-bg-inverted: #101114;
+  --ui-text: #2c2e33;
+  --ui-text-toned: #3a3d44;
+  --ui-text-muted: #555962;
+  --ui-text-highlighted: #101114;
+  --ui-text-inverted: #f2f3f5;
+  --ui-border: #b9bec6;
+  --ui-border-accented: #8a909b;
+  --ui-primary: #101114;
+  --ui-container: 100rem;
 }
 
 .dark {
-  --ui-primary: var(--color-yellow-300);
-  --ui-success: var(--ui-color-success-400);
-  --ui-error: var(--ui-color-error-400);
-  --ui-bg: #0a1022;
-  --ui-bg-muted: #0e162d;
-  --ui-bg-elevated: #16203d;
-  --ui-bg-accented: #243052;
-  --ui-border: #202b4b;
+  --ui-bg: #101114;
+  --ui-bg-muted: #17191d;
+  --ui-bg-elevated: #1f2227;
+  --ui-bg-accented: #33373f;
+  --ui-bg-inverted: #e9ebee;
+  --ui-text: #d3d6db;
+  --ui-text-toned: #c3c7ce;
+  --ui-text-muted: #9ba1ab;
+  --ui-text-highlighted: #f2f3f5;
+  --ui-text-inverted: #101114;
+  --ui-border: #363a42;
+  --ui-border-accented: #596070;
+  --ui-primary: #f2f3f5;
 }
+
+h1, h2, h3 { color: var(--ui-text-highlighted); }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
-h1, h2, h3 {
+body {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+::selection { background: var(--color-signal); color: #101114; }
+
+h1, h2, h3, .display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  line-height: .88;
+
+  letter-spacing: -.01em;
   text-wrap: balance;
 }
 
-/* Spans of a request trace: each step starts where the previous one ended. */
-.trace-bar {
-  margin-left: calc(var(--i) / var(--n) * 100%);
-  width: calc(100% / var(--n));
-  transform-origin: left;
-  animation: trace-in .5s calc(var(--i) * .18s + .2s) ease-out backwards;
+/* A coloured field: everything inside takes the ink of the field, in both themes. */
+.field {
+  background: var(--field);
+  color: var(--ink);
+  --ui-text: var(--ink);
+  --ui-text-toned: var(--ink);
+  --ui-text-muted: var(--ink);
+  --ui-text-highlighted: var(--ink);
+  --ui-primary: var(--ink);
+  --ui-border: color-mix(in srgb, var(--ink) 35%, transparent);
 }
 
-.rise { animation: rise .7s calc(var(--i, 0) * .09s) cubic-bezier(.2, .8, .2, 1) backwards; }
+/* A line of text that draws its underline from the left. */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  padding-bottom: .1em;
+  transition: background-size .5s var(--ease-heavy);
+}
+.link:hover { animation: underline .7s var(--ease-heavy); }
 
-.pulse-dot { position: relative; }
-.pulse-dot::after {
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  overflow: hidden;
+  isolation: isolate;
+  padding: .85rem 1.4rem;
+  background: var(--ui-text-highlighted);
+  color: var(--btn-ink, var(--ui-bg));
+  font-weight: 650;
+  cursor: pointer;
+  transition: color .35s;
+}
+.btn::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 9999px;
-  background: inherit;
-  animation: pulse-out 2s ease-out infinite;
+  z-index: -1;
+  background: var(--color-signal);
+  transform: translateY(101%);
+  transition: transform .45s var(--ease-heavy);
+}
+.btn:hover, .btn:focus-visible { color: #101114; }
+.btn:hover::before, .btn:focus-visible::before { transform: none; }
+.btn:disabled { opacity: .55; cursor: default; }
+
+:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 3px; }
+
+/* Words that climb out of a mask when their line comes into view. */
+.mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding: .12em .04em .16em;
+  margin: -.12em -.04em -.16em;
+}
+.mask > span { display: inline-block; }
+.armed .mask > span { transform: translateY(115%) rotate(4deg); transform-origin: left; }
+.shown .mask > span {
+  transform: none;
+  transition: transform .95s calc(var(--i) * .06s) var(--ease-heavy);
 }
 
-/* Scroll-driven motion. Browsers without it show everything in place. */
 @supports (animation-timeline: view()) {
-  .reveal {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 55%;
+  .fill-text { view-timeline: --fill block; }
+  .fill-text > span {
+    animation: ink-in linear both;
+    animation-timeline: --fill;
+    animation-range: cover calc(12% + var(--i) / var(--n) * 38%) cover calc(18% + var(--i) / var(--n) * 38%);
   }
-  .trace-scroll .trace-bar {
-    animation: trace-in linear both;
-    animation-timeline: view();
-    animation-range: entry 20% cover calc(25% + var(--i) * 5%);
-  }
-  .shot-pan {
-    animation: shot-pan linear both;
+  .drift {
+    animation: drift linear both;
     animation-timeline: view();
   }
-  .line-draw {
-    transform-origin: top;
-    animation: line-draw linear both;
+  .wipe {
+    animation: wipe linear both;
     animation-timeline: view();
-    animation-range: entry 40% exit 20%;
-  }
-  .read-progress {
-    transform-origin: left;
-    animation: trace-in linear both;
-    animation-timeline: scroll(root);
+    animation-range: entry 10% entry 90%;
   }
 }
 
-@supports not (animation-timeline: view()) {
-  .read-progress { display: none; }
-}
+@keyframes underline { from { background-size: 0 2px; } }
+@keyframes ink-in { from { opacity: .18; } }
+@keyframes drift { from { translate: 0 var(--drift, 4rem); } to { translate: 0 calc(var(--drift, 4rem) * -1); } }
+@keyframes wipe { from { clip-path: inset(0 0 80% 0); } to { clip-path: inset(0); } }
 
-@keyframes trace-in { from { transform: scaleX(0); } }
-@keyframes line-draw { from { transform: scaleY(0); } }
-@keyframes rise { from { opacity: 0; transform: translateY(1.75rem); } }
-@keyframes shot-pan { from { transform: translateY(1.5rem) scale(1.04); } to { transform: translateY(-1rem) scale(1.04); } }
-@keyframes pulse-out { to { opacity: 0; transform: scale(3); } }
+/* Between pages: the old one sinks, the new one is pulled up over it, the project title travels. */
+::view-transition-group(*) {
+  animation-duration: .75s;
+  animation-timing-function: cubic-bezier(.76, 0, .24, 1);
+}
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: .75s;
+  animation-timing-function: cubic-bezier(.76, 0, .24, 1);
+}
+::view-transition-old(root) { animation-name: page-sink; }
+::view-transition-new(root) { animation-name: page-pull; }
+::view-transition-group(project-title) { z-index: 1; }
+@keyframes page-sink { to { transform: translateY(-14vh); filter: brightness(.55); } }
+@keyframes page-pull { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .trace-bar, .trace-scroll .trace-bar, .rise, .reveal, .shot-pan, .line-draw, .pulse-dot::after { animation: none; }
-  .pulse-dot::after { content: none; }
-  .read-progress { display: none; }
-}
-
-@media print {
-  .reveal, .rise { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

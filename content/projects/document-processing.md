@@ -4,6 +4,8 @@ description: "Turns PDF specifications into quotes: Claude extracts the tables, 
 date: 2026-12-28
 kind: client
 order: 1
+color: "#f5c400"
+ink: dark
 demo: match
 stack: [claude api, structured outputs, fastapi, python, postgresql, sqlalchemy, celery, redis, aws s3, docker]
 category: AI automation, SaaS

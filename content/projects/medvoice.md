@@ -5,6 +5,8 @@ date: 2025-06-09
 preview: /images/projects/medvoice/preview.png
 kind: product
 order: 8
+color: "#a9ded3"
+ink: dark
 stack: [tauri, rust, fastapi, python, postgresql, sqlalchemy, nuxtjs, typescript, tailwindcss, github actions]
 repoUrl: https://github.com/AstralMortem/med-voice
 gallery: [/images/projects/medvoice/1.png, /images/projects/medvoice/2.png, /images/projects/medvoice/4.png, /images/projects/medvoice/3.png]

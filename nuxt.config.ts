@@ -9,6 +9,7 @@ export default defineNuxtConfig({
 
   app:{
     head:{
+      link: [{ rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/sofia-sans-extra-condensed-latin.woff2', crossorigin: '' }],
       meta: [
         {name: 'freelancehunt', content: '923fc7950bd31ad'}
       ]

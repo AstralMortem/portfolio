@@ -5,6 +5,8 @@ date: 2025-07-10
 preview: /images/projects/drf-oauth2-tools/preview.png
 kind: opensource
 order: 13
+color: "#8f1414"
+ink: light
 stack: [django, drf, python]
 repoUrl: https://github.com/AstralMortem/drf-oauth2-tools
 docUrl: https://pypi.org/project/drf-oauth2-tools/

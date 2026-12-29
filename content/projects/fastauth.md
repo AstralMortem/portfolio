@@ -5,6 +5,8 @@ date: 2026-12-29
 preview: /images/projects/fastauth/preview.png
 kind: opensource
 order: 10
+color: "#00796b"
+ink: light
 stack: [fastapi, python, sqlalchemy, redis, pytest]
 repoUrl: https://github.com/AstralMortem/fastapi-fastauth
 docUrl: https://astralmortem.github.io/fastapi-fastauth/

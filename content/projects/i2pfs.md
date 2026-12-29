@@ -4,6 +4,8 @@ description: An anonymous distributed file system for the I2P network. I wrote t
 date: 2026-12-11
 kind: opensource
 order: 12
+color: "#53347f"
+ink: light
 stack: [rust]
 repoUrl: https://github.com/AstralMortem/i2pfs-rs
 docUrl: https://astralmortem.github.io/i2pfs-spec/

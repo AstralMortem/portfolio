@@ -10,6 +10,8 @@ export default defineContentConfig({
         date: z.string(),
         kind: z.enum(['client', 'product', 'opensource']),
         order: z.number(),
+        color: z.string(),
+        ink: z.enum(['light', 'dark']), // text colour on top of `color`
         category: z.string(),
         timeline: z.string(),
         role: z.string().optional(),

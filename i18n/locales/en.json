@@ -12,7 +12,8 @@
     "open": "Open menu",
     "close": "Close menu",
     "light": "Switch to light theme",
-    "dark": "Switch to dark theme"
+    "dark": "Switch to dark theme",
+    "theme": "Theme"
   },
   "footer": {
     "place": "Kyiv, Ukraine"
@@ -23,10 +24,15 @@
   },
   "hero": {
     "badge": "Available January 2027, remote",
-    "title": "I build AI backends that hold up under load",
     "lead": "Python backend engineer in Kyiv. I turn LLM features into products people can rely on, with FastAPI, PostgreSQL and AWS, and I cover the whole path from architecture to monitoring.",
     "work": "See my work",
-    "cv": "Download CV"
+    "cv": "Download CV",
+    "lines": [
+      "I build",
+      "AI backends",
+      "that hold up",
+      "under load"
+    ]
   },
   "match": {
     "title": "Try it: match a request to a catalogue",
@@ -49,48 +55,28 @@
     "caption": "A small demo with invented products. The real system matches 300 rows against 35,000 products in about 2 minutes.",
     "link": "Read the case"
   },
-  "facts": [
-    {
-      "value": "300 × 35,000",
-      "text": "request rows matched against catalogue products in about 2 minutes"
-    },
-    {
-      "value": "3 products",
-      "text": "from my latest role are used by clients"
-    },
-    {
-      "value": "2,400+",
-      "text": "automated tests in the backend of a fitness club app"
-    },
-    {
-      "value": "50 → 500",
-      "text": "push notifications per minute after a rebuild"
-    }
-  ],
   "load": {
     "heading": "100 people open the app at once",
     "lead": "The fitness club's app talks to an Oracle database, and its connection pool could freeze under load. Send the requests and watch the same moment before and after my fix.",
     "send": "Send {count} requests",
     "count": "Number of requests",
     "sec": "s",
-    "before": "Before",
-    "after": "After the fix",
-    "ok": "{ok} of {count} succeed",
+    "before": "Before my fix",
+    "after": "After my fix",
+    "ok": "of {count} requests succeed",
     "slowest": "Slowest response: {seconds} s",
     "done": "{count} requests sent. Before the fix {before} succeeded, after it {after}.",
-    "caption": "These totals come from a load simulation that ran the real connection pool code against a stand-in database, not live traffic. The order of the dots is only an illustration."
+    "caption": "Bar height is waiting time, on the same scale for both. The totals come from a load simulation that ran the real connection pool code against a stand-in database, not live traffic. How the bars are spread is only an illustration."
   },
   "work": {
-    "client": "Client work",
-    "clientLead": "Systems built for real businesses, from car parts to a fitness club.",
-    "product": "My own products",
-    "productLead": "What I build when I choose the problem myself.",
+    "product": "Product",
     "opensource": "Open source",
-    "opensourceLead": "Libraries I maintain, including packages on PyPI that anyone can install and read.",
     "preview": "{title} interface",
     "read": "Read the case",
     "github": "More on GitHub",
-    "pypi": "Also on PyPI:"
+    "pypi": "More packages on PyPI:",
+    "more": "More work",
+    "moreLead": "My own products and open-source libraries."
   },
   "services": {
     "title": "What I can do for you",

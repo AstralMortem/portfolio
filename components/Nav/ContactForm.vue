@@ -1,21 +1,19 @@
 <template>
-  <UCard>
-    <UForm class="space-y-4" :schema="schema" :state="formState" @submit="handleSubmit">
+    <UForm class="contact-form grid gap-x-8 gap-y-7 sm:grid-cols-2" :schema="schema" :state="formState" @submit="handleSubmit">
       <UFormField :label="$t('form.name')" name="name">
         <UInput v-model="formState.name" :placeholder="$t('form.nameHint')" class="w-full"/>
       </UFormField>
       <UFormField :label="$t('form.email')" name="email">
         <UInput v-model="formState.email" :placeholder="$t('form.emailHint')" class="w-full"/>
       </UFormField>
-      <UFormField :label="$t('form.subject')" name="subject">
+      <UFormField :label="$t('form.subject')" name="subject" class="sm:col-span-2">
         <UInput v-model="formState.subject" :placeholder="$t('form.subjectHint')" class="w-full"/>
       </UFormField>
-      <UFormField :label="$t('form.message')" name="message">
+      <UFormField :label="$t('form.message')" name="message" class="sm:col-span-2">
         <UTextarea v-model="formState.message" :placeholder="$t('form.messageHint')" :rows="5" class="w-full"/>
       </UFormField>
-      <UButton :label="$t('form.send')" type="submit" :loading="loading" size="xl"/>
+      <button type="submit" class="btn justify-self-start" :disabled="loading">{{ $t('form.send') }}</button>
     </UForm>
-  </UCard>
 </template>
 
 <script lang="ts" setup>
@@ -82,3 +80,15 @@ const handleSubmit = async (e: FormSubmitEvent<Schema>) => {
   loading.value = false
 };
 </script>
+
+<style scoped>
+.contact-form :deep(input), .contact-form :deep(textarea) {
+  background: transparent;
+  box-shadow: none;
+  border-bottom: 2px solid var(--ui-text-highlighted);
+  padding: .5rem 0;
+  font-size: 1.25rem;
+  --tw-ring-color: transparent;
+}
+.contact-form :deep(input:focus), .contact-form :deep(textarea:focus) { border-color: var(--color-signal); outline: none; }
+</style>

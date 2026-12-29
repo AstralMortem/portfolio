@@ -4,6 +4,8 @@ description: "Backend for a large Kyiv fitness club's mobile app: memberships, c
 date: 2026-12-27
 kind: client
 order: 2
+color: "#0a3f9e"
+ink: light
 demo: load
 preview: /images/projects/five-element/cover.webp
 designScreens: true

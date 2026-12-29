@@ -4,6 +4,8 @@ description: Takes every purchase request through procurement, legal and account
 date: 2026-12-26
 kind: client
 order: 3
+color: "#cfc8ff"
+ink: dark
 preview: /images/projects/procurement/board.webp
 demoData: true
 gallery: [/images/projects/procurement/board.webp, /images/projects/procurement/request.webp]

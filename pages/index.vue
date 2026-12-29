@@ -1,132 +1,112 @@
 <template>
   <div>
-    <section class="overflow-hidden border-b border-default">
-      <UContainer class="grid items-center gap-12 py-12 md:py-20 lg:grid-cols-[1.05fr_1fr]">
-        <div>
-          <p class="rise inline-flex items-center gap-3 text-sm font-medium text-toned">
-            <span class="pulse-dot size-2 rounded-full bg-success" aria-hidden="true"/>{{ $t('hero.badge') }}
-          </p>
-          <h1 class="rise mt-5 text-4xl font-bold leading-[1.1] text-highlighted sm:text-5xl xl:text-6xl" style="--i: 1">{{ $t('hero.title') }}</h1>
-          <p class="rise mt-6 max-w-xl text-lg text-toned" style="--i: 2">{{ $t('hero.lead') }}</p>
-          <div class="rise mt-8 flex flex-wrap gap-3" style="--i: 3">
-            <UButton to="/cv.pdf" external target="_blank" :label="$t('hero.cv')" icon="mdi:download" size="xl"/>
-            <UButton :to="`${localePath('/')}#projects`" :label="$t('hero.work')" variant="outline" color="neutral" size="xl"/>
+    <section>
+      <UContainer class="grid gap-8 pb-14 pt-4 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:pb-8">
+        <TextWeight :lines="list('hero.lines')" class="lg:col-span-8"/>
+        <NuxtImg src="/images/profile.jpg" :alt="$t('about.photo')" width="1000" format="webp" class="photo aspect-[4/5] w-full object-cover object-[32%_100%] sm:max-w-md lg:col-span-4 lg:row-span-2 lg:aspect-auto lg:h-full lg:max-h-[56rem] lg:max-w-none"/>
+        <div class="grid items-end gap-x-10 gap-y-6 lg:col-span-8 lg:grid-cols-[1.5fr_1fr]">
+          <p class="max-w-xl text-2xl leading-snug text-highlighted">{{ $t('hero.lead') }}</p>
+          <div>
+            <p class="font-bold text-highlighted">{{ $t('hero.badge') }}</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a href="/cv.pdf" target="_blank" class="btn">{{ $t('hero.cv') }}</a>
+              <NuxtLink :to="`${localePath('/')}#projects`" class="link font-bold">{{ $t('hero.work') }}</NuxtLink>
+            </div>
           </div>
         </div>
-        <DemoMatch class="rise" style="--i: 4">
-          <NuxtLink :to="localePath('/projects/document-processing')" class="font-medium text-primary hover:underline">{{ $t('match.link') }}</NuxtLink>
-        </DemoMatch>
       </UContainer>
     </section>
 
-    <UContainer class="py-12 md:py-16">
-      <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-        <li v-for="fact in list('facts')" :key="fact.value" class="reveal">
-          <p class="font-display text-3xl font-bold tracking-tight text-primary">{{ fact.value }}</p>
-          <p class="mt-1 text-toned">{{ fact.text }}</p>
-        </li>
-      </ul>
-    </UContainer>
+    <DemoLoad id="load"/>
 
-    <UISection id="load" :title="$t('load.heading')" :lead="$t('load.lead')" is-darker>
-      <DemoLoad/>
-    </UISection>
+    <section id="projects" class="scroll-mt-0">
+      <ProjectPanel v-for="project in clientWork" :key="project.path" :project="project"/>
+    </section>
 
-    <UISection id="projects" :title="$t('work.client')" :lead="$t('work.clientLead')">
-      <div class="grid gap-8">
-        <ProjectFeature v-for="(project, i) in byKind('client')" :key="project.path" :project="project" :flip="i % 2 === 1"/>
-      </div>
-    </UISection>
+    <section id="more" class="relative bg-default py-20 md:py-32">
+      <UContainer>
+        <TextRise :text="$t('work.more')" class="text-7xl sm:text-9xl"/>
+        <p class="mb-12 mt-4 max-w-xl text-xl">{{ $t('work.moreLead') }}</p>
+        <ProjectList :projects="otherWork"/>
+        <p class="mt-8">
+          {{ $t('work.pypi') }}
+          <template v-for="(name, i) in ['sqlalchemy-repository', 'pyside6-settings', 'i2psam']" :key="name">
+            <span v-if="i">, </span><a :href="`https://pypi.org/project/${name}/`" target="_blank" class="link">{{ name }}</a>
+          </template>
+        </p>
+      </UContainer>
+    </section>
 
-    <UISection id="products" :title="$t('work.product')" :lead="$t('work.productLead')" is-darker>
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
-        <ProjectCard v-for="(project, i) in byKind('product')" :key="project.path" :project="project" :class="i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'"/>
-      </div>
-    </UISection>
-
-    <UISection id="open-source" :title="$t('work.opensource')" :lead="$t('work.opensourceLead')">
-      <ul class="border-t border-default">
-        <li v-for="project in byKind('opensource')" :key="project.path" class="reveal border-b border-default">
-          <NuxtLink :to="localePath(project.path)" class="group grid items-center gap-x-8 gap-y-1 py-6 md:grid-cols-[16rem_1fr_auto]">
-            <h3 class="break-words text-xl font-semibold text-highlighted group-hover:text-primary">{{ project.title }}</h3>
-            <p class="text-toned">{{ project.description }} <span v-if="project.result" class="font-medium text-highlighted">{{ project.result }}</span></p>
-            <span class="hidden md:block"><UIcon name="mdi:arrow-right" size="1.5rem" class="text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary motion-reduce:transition-none"/></span>
-          </NuxtLink>
-        </li>
-      </ul>
-      <p class="mt-6 text-muted">
-        {{ $t('work.pypi') }}
-        <template v-for="(name, i) in ['sqlalchemy-repository', 'pyside6-settings', 'i2psam']" :key="name">
-          <span v-if="i">, </span><a :href="`https://pypi.org/project/${name}/`" target="_blank" class="text-primary hover:underline">{{ name }}</a>
-        </template>
-      </p>
-      <UButton to="https://github.com/AstralMortem?tab=repositories" target="_blank" :label="$t('work.github')" icon="mdi:github" variant="link" class="mt-3 px-0"/>
-    </UISection>
-
-    <UISection id="experience" :title="$t('experience.title')" is-darker>
-      <ol class="relative ml-1.5">
-        <span class="line-draw absolute bottom-0 left-0 top-2 w-0.5 bg-primary/40" aria-hidden="true"/>
-        <li v-for="job in list('experience.jobs')" :key="job.period" class="reveal relative grid gap-2 pb-12 pl-8 last:pb-0 md:grid-cols-[14rem_1fr] md:gap-8">
-          <span class="absolute -left-[5px] top-2 size-3 rounded-full bg-primary" aria-hidden="true"/>
-          <p class="text-muted">{{ job.period }}</p>
-          <div>
-            <h3 class="text-xl font-semibold text-highlighted">{{ job.role }}, {{ job.company }}</h3>
-            <ul class="mt-3 max-w-2xl list-disc space-y-1.5 pl-5 text-toned marker:text-primary">
-              <li v-for="point in job.points" :key="point">{{ point }}</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </UISection>
-
-    <UISection id="skills" :title="$t('skills.title')">
-      <StackCategoryCard :title="$t('skills.ai')" category="ai"/>
-      <StackCategoryCard :title="$t('skills.backend')" category="backend"/>
-      <StackCategoryCard :title="$t('skills.database')" category="database"/>
-      <StackCategoryCard :title="$t('skills.cloud')" category="ci/cd"/>
-      <StackCategoryCard :title="$t('skills.observability')" category="observability"/>
-      <StackCategoryCard :title="$t('skills.frontend')" category="frontend"/>
-    </UISection>
-
-    <UISection id="services" :title="$t('services.title')" :lead="$t('services.lead')" is-darker>
-      <div class="grid gap-x-12 gap-y-10 md:grid-cols-2">
-        <div v-for="service in list('services.items')" :key="service.title" class="reveal flex gap-4">
-          <UIcon :name="service.icon" size="1.75rem" class="shrink-0 text-primary"/>
-          <div>
-            <h3 class="text-xl font-semibold text-highlighted">{{ service.title }}</h3>
-            <p class="mt-2 text-toned">{{ service.text }}</p>
-          </div>
-        </div>
-      </div>
-    </UISection>
-
-    <UISection id="about">
-      <div class="grid items-center gap-10 md:grid-cols-[20rem_1fr] lg:gap-16">
-        <NuxtImg src="/images/profile.jpg" :alt="$t('about.photo')" width="800" format="webp" loading="lazy" class="reveal aspect-[4/5] w-full max-w-80 rounded-2xl object-cover object-bottom"/>
-        <div class="reveal max-w-2xl">
-          <h2 class="text-3xl font-bold text-highlighted md:text-5xl">{{ $t('about.title') }}</h2>
-          <p v-for="text in list('about.text')" :key="text" class="mt-5 text-lg text-toned">{{ text }}</p>
-          <dl class="mt-8 grid gap-x-8 gap-y-5 border-t border-default pt-6 sm:grid-cols-2">
+    <section id="about" class="bg-default pb-20 md:pb-32">
+      <UContainer>
+        <TextFill :text="list('about.text')[0]" class="display text-5xl font-bold leading-[.95] text-highlighted sm:text-7xl xl:text-8xl"/>
+        <div class="mt-12 grid gap-10 lg:grid-cols-12">
+          <p class="max-w-lg text-xl lg:col-span-5">{{ list('about.text')[1] }}</p>
+          <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
             <div v-for="fact in list('about.facts')" :key="fact.name">
-              <dt class="text-sm text-muted">{{ fact.name }}</dt>
-              <dd class="mt-0.5 font-medium text-highlighted">{{ fact.value }}</dd>
+              <dt class="text-base text-muted">{{ fact.name }}</dt>
+              <dd class="font-bold text-highlighted">{{ fact.value }}</dd>
             </div>
           </dl>
         </div>
-      </div>
-    </UISection>
+      </UContainer>
+    </section>
 
-    <UISection id="contact" :title="$t('contact.title')" :lead="$t('contact.lead')" is-darker>
-      <div class="grid gap-10 md:grid-cols-[1.4fr_1fr]">
-        <NavContactForm/>
-        <div>
-          <h3 class="text-xl font-semibold text-highlighted">{{ $t('contact.email') }}</h3>
-          <UICopyEmail class="mt-2"/>
-          <UButton to="/cv.pdf" external target="_blank" :label="$t('hero.cv')" icon="mdi:download" variant="outline" color="neutral" size="lg" class="mt-4"/>
-          <NavFooterLinks class="mt-4"/>
-        </div>
+    <section id="experience" class="bg-muted py-20 md:py-32">
+      <UContainer>
+        <TextRise :text="$t('experience.title')" class="text-7xl sm:text-9xl"/>
+        <ol class="mt-14 space-y-20">
+          <li v-for="job in list('experience.jobs')" :key="job.period" class="grid gap-x-10 gap-y-5 lg:grid-cols-12">
+            <div class="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
+              <TextRise tag="h3" :text="job.company" class="text-5xl sm:text-7xl"/>
+              <p class="mt-3 font-bold text-highlighted">{{ job.role }}</p>
+              <p>{{ job.period }}</p>
+            </div>
+            <ul class="space-y-5 text-xl leading-snug lg:col-span-6 lg:col-start-7">
+              <li v-for="point in job.points" :key="point">{{ point }}</li>
+            </ul>
+          </li>
+        </ol>
+      </UContainer>
+    </section>
+
+    <section id="skills" class="py-20 md:py-32">
+      <UContainer>
+        <TextRise :text="$t('skills.title')" class="text-7xl sm:text-9xl"/>
+        <dl class="mt-14 space-y-8">
+          <div v-for="group in skills" :key="group.key" class="grid gap-x-10 gap-y-1 lg:grid-cols-12">
+            <dt class="text-xl lg:col-span-3 lg:pt-2">{{ $t(`skills.${group.key}`) }}</dt>
+            <dd class="display text-4xl font-semibold leading-none text-highlighted sm:text-5xl lg:col-span-9">{{ group.names.join(', ') }}</dd>
+          </div>
+        </dl>
+
+        <TextRise id="services" :text="$t('services.title')" class="mt-28 text-6xl sm:text-8xl"/>
+        <p class="mt-4 max-w-xl text-xl">{{ $t('services.lead') }}</p>
+        <dl class="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2">
+          <div v-for="service in list('services.items')" :key="service.title">
+            <dt class="display text-3xl text-highlighted sm:text-4xl">{{ service.title }}</dt>
+            <dd class="mt-3 max-w-lg">{{ service.text }}</dd>
+          </div>
+        </dl>
+      </UContainer>
+    </section>
+
+    <section id="contact">
+      <div class="field" style="--field: var(--color-signal); --ink: #101114; --btn-ink: #fff">
+        <UContainer class="py-20 md:py-28">
+          <TextRise :text="$t('contact.title')" class="max-w-5xl text-6xl sm:text-8xl"/>
+          <a :href="`mailto:${email}`" class="email display mt-14 block whitespace-nowrap">{{ email }}</a>
+          <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <button type="button" class="btn copy" @click="copy">{{ copied ? $t('contact.copied') : $t('contact.copy') }}</button>
+            <NavFooterLinks/>
+          </div>
+        </UContainer>
       </div>
-    </UISection>
+      <UContainer class="grid gap-10 py-20 lg:grid-cols-12">
+        <p class="max-w-sm text-2xl leading-snug text-highlighted lg:col-span-4">{{ $t('contact.lead') }}</p>
+        <NavContactForm class="lg:col-span-7 lg:col-start-6"/>
+      </UContainer>
+    </section>
   </div>
 </template>
 
@@ -135,7 +115,20 @@ const { t, tm, rt } = useI18n()
 const localePath = useLocalePath()
 const { public: { siteUrl } } = useRuntimeConfig()
 const { data: projects } = await useProjects()
-const byKind = (kind: string) => projects.value?.filter(p => p.kind === kind)
+const clientWork = computed(() => projects.value?.filter(p => p.kind === 'client') ?? [])
+const otherWork = computed(() => projects.value?.filter(p => p.kind !== 'client') ?? [])
+
+const { stack } = useStack()
+const skills = [['ai', 'ai'], ['backend', 'backend'], ['database', 'database'], ['cloud', 'ci/cd'], ['observability', 'observability'], ['frontend', 'frontend']]
+  .map(([key, category]) => ({ key, names: stack.value.filter(s => s.category === category).map(s => s.title) }))
+
+const email = 'chaliukvladyslav@gmail.com'
+const copied = ref(false)
+const copy = async () => {
+  await navigator.clipboard.writeText(email)
+  copied.value = true
+  setTimeout(() => copied.value = false, 2000)
+}
 
 // Lists in the language files come back compiled; this turns them into plain text.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -175,3 +168,12 @@ useHead({
   }]
 })
 </script>
+
+<style scoped>
+.email { font-size: 9.4vw; transition: letter-spacing .6s var(--ease-heavy), font-weight .6s; font-weight: 600; }
+@media (min-width: 100rem) { .email { font-size: 9.2rem; } }
+@media (hover: hover) { .email:hover { font-weight: 900; letter-spacing: -.02em; } }
+.copy::before { background: #fff; }
+.photo { animation: wipe-up 1.1s .15s var(--ease-heavy) backwards; }
+@keyframes wipe-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+</style>
