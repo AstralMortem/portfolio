@@ -3,7 +3,7 @@ title: AI document processing
 description: "Turns PDF specifications into quotes: Claude extracts the tables, and a matching engine finds the products."
 date: 2026-12-28
 kind: client
-order: 1
+order: 2
 color: "#f5c400"
 ink: dark
 demo: match
