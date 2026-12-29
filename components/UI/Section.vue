@@ -1,34 +1,15 @@
 <template>
-  <section :id="$props.id" class="py-16 md:py-24" :class="[style]">
+  <section :id="id" class="py-16 md:py-24" :class="{ 'bg-muted': isDarker }">
     <UContainer>
-      <h2 v-if="$props.title" class="section-title" data-aos="fade-up">{{ $props.title }}</h2>
+      <div v-if="title" class="mb-10 max-w-2xl">
+        <h2 class="text-3xl font-bold text-highlighted md:text-4xl">{{ title }}</h2>
+        <p v-if="lead" class="mt-3 text-lg text-muted">{{ lead }}</p>
+      </div>
       <slot/>
     </UContainer>
   </section>
 </template>
 
 <script lang="ts" setup>
-import { UContainer } from '#components';
-
-const props = defineProps({
-  id:{
-    type: String,
-    required: true
-  },
-  title: {
-    type: String,
-    default: undefined
-  },
-  isDarker:{
-    type: Boolean,
-    default: false
-  }
-})
-
-const style = computed(()=> props.isDarker?'bg-gray-50 dark:bg-neutral-900':'bg-white dark:bg-neutral-800')
-
+defineProps<{ id: string, title?: string, lead?: string, isDarker?: boolean }>()
 </script>
-
-<style>
-
-</style>

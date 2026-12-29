@@ -1,116 +1,79 @@
 <script setup lang="ts">
-import { StackInfo, UISection } from '#components'
-
-
 const route = useRoute()
 const { data: project } = await useAsyncData(route.path, () => {
   return queryCollection('projects').path(route.path).first()
 })
 
-const formatDate = (dateString: string ) => {
-  if (!dateString) return ''
-  const date = new Date(dateString)
-  return new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'long',
-  }).format(date)
+if (!project.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 }
 
 const {findStack} = useStack()
+const computedStack = computed(() => (project.value?.stack ?? []).map(findStack).filter(s => !!s))
 
-
-const computedStack = computed(()=> {
-  const stack = project.value?.meta.stack as [] || []
-  return stack.filter(i => findStack(i)).map(i => findStack(i))
-})
-
-
+const title = `${project.value.title} | Vladyslav Chaliuk`
 useSeoMeta({
-  title: project.title? `${project.title} | Vladyslav Chaliuk` : 'Vladyslav Chaliuk'
+  title,
+  description: project.value.description,
+  ogTitle: title,
+  ogDescription: project.value.description
 })
-
 </script>
 
 <template>
+  <article v-if="project">
+    <UContainer class="py-10 md:py-16">
+      <NuxtLink to="/#projects" class="text-sm text-muted hover:text-primary">← All projects</NuxtLink>
+      <p class="mt-8 text-muted">{{ project.category }}</p>
+      <h1 class="mt-1 break-words text-4xl font-bold text-highlighted md:text-5xl">{{ project.title }}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-toned">{{ project.description }}</p>
 
-  <div>
-    <UISection id="header" is-darker>
-      <div class="mb-8">
-        <ULink to="/#projects" class="inline-flex items-center text-gray-600 hover:text-gray-900 dark:hover:text-gray-300 transition-colors text-sm">
-          <span class="mr-2">←</span> Back to Portfolio
-        </ULink>
+      <div v-if="project.flow" class="mt-10 rounded-xl border border-default bg-elevated/50 p-6 sm:p-8">
+        <ProjectTrace :steps="project.flow"/>
       </div>
-      <h1 class="text-4xl font-bold mb-4 text-gray-900 dark:text-gray-200" data-aos="fade-right">{{ project?.title }}</h1>
-      <div class="text-gray-600 dark:text-gray-300" data-aos="fade-right">
-        <span v-if="project?.meta.date">{{ formatDate(project?.meta.date) }}</span>
-        <span class="mx-2">•</span>
-        <span>{{ project?.meta.category }}</span>
+      <NuxtImg
+        v-else-if="project.preview" :src="project.preview" :alt="`${project.title} preview`" width="1400" format="webp"
+        class="mt-10 max-h-[32rem] w-full rounded-xl border border-default object-top"
+        :class="project.gallery ? 'object-cover' : 'bg-white object-contain p-8'"/>
+
+      <div class="mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <ContentRenderer :value="project" class="prose max-w-none dark:prose-invert prose-headings:font-display prose-a:text-primary prose-h2:[&_a]:text-inherit prose-h2:[&_a]:no-underline prose-h3:[&_a]:text-inherit prose-h3:[&_a]:no-underline"/>
+
+        <aside class="space-y-8">
+          <div v-if="project.repoUrl || project.docUrl" class="flex flex-col items-start gap-2">
+            <UButton v-if="project.repoUrl" :to="project.repoUrl" target="_blank" icon="mdi:github" label="Source code"/>
+            <UButton v-if="project.docUrl" :to="project.docUrl" target="_blank" icon="heroicons:book-open" label="Documentation" variant="outline" color="neutral"/>
+          </div>
+          <div v-if="project.role">
+            <h2 class="font-semibold text-highlighted">My role</h2>
+            <p class="mt-1 text-toned">{{ project.role }}</p>
+          </div>
+          <div>
+            <h2 class="font-semibold text-highlighted">Timeline</h2>
+            <p class="mt-1 text-toned">{{ project.timeline }}</p>
+          </div>
+          <div>
+            <h2 class="mb-2 font-semibold text-highlighted">Built with</h2>
+            <div class="flex flex-wrap gap-2">
+              <StackInfo v-for="stack in computedStack" :key="stack.title" :stack="stack"/>
+            </div>
+          </div>
+        </aside>
       </div>
-    </UISection>
 
-    <UISection id="image" is-darker class="h-fit">
-      <img 
-          :src="project?.meta.preview" 
-          :alt="project?.title" 
-          class="w-fit h-fit object-cover fill-gray-900"
-          data-aos="fade-left"
-        >
-    </UISection>
-
-    <UISection id="overview" is-darker>
-      <div class="flex flex-col md:flex-row justify-between items-start gap-4">
-        <div >
-          <h2 class="text-2xl font-semibold mb-6 text-gray-900 dark:text-gray-200" data-aos="fade-right">Project Overview</h2>
-          <ContentRenderer v-if="project" :value="project" class="prose lg:prose-xl text-gray-900 dark:text-white prose-a:text-gray-900 prose-a:dark:text-white  prose-strong:text-gray-900 prose-strong:dark:text-white prose-code:text-gray-900 prose-code:dark:text-white"  />
+      <section v-if="project.gallery?.length" class="mt-16">
+        <h2 class="mb-6 text-2xl font-bold text-highlighted">Screenshots</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <a v-for="(image, i) in project.gallery" :key="image" :href="image" target="_blank" class="overflow-hidden rounded-xl border border-default hover:border-primary">
+            <NuxtImg :src="image" :alt="`${project.title} screenshot ${i + 1}`" width="900" format="webp" loading="lazy" class="aspect-video w-full object-cover object-top"/>
+          </a>
         </div>
-        <div class="space-y-6 md:w-1/3 w-full" >
-          <!-- Tech Stack -->
-          <UCard data-aos="fade-left">
-            <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-200">Tech Stack</h3>
-            <div class="grid grid-cols-2 gap-2 w-fit">
-              <StackInfo v-for="stack in computedStack" :key="stack?.title" :stack="stack"/>
-            </div>
-          </UCard>
-          
-          <!-- Project Links -->
-          <UCard data-aos="fade-left">
-            <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-200">Project Links</h3>
-            <div class="space-y-2">
-              <a v-if="project?.meta.liveUrl" :href="project?.meta.liveUrl" target="_blank" class="hover:text-primary cursor-pointer flex items-center gap-1"><Icon name="heroicons:globe-alt"/> Live Demo</a>
-              <a v-if="project?.meta.repoUrl" :href="project?.meta.repoUrl" target="_blank" class="hover:text-primary cursor-pointer flex items-center gap-1"><Icon name="mdi:github"/> Repository</a>
-              <a v-if="project?.meta.docUrl" :href="project?.meta.docUrl" target="_blank" class="hover:text-primary cursor-pointer flex items-center gap-1"><Icon name="heroicons:book-open"/> Documentation</a>
-            </div>
-          </UCard>        
-          <!-- Client -->
-          <UCard v-if="project?.meta.client" data-aos="fade-left">
-            <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-200">Client</h3>
-            <p class="text-gray-700 dark:text-gray-200">{{ project?.meta.client }}</p>
-          </UCard>
-          <!-- Timeline -->
-          <UCard data-aos="fade-left">
-            <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-200">Timeline</h3>
-            <p class="text-gray-700 dark:text-gray-200">{{ project?.meta.timeline || "Not specified" }}</p>
-          </UCard>
-        </div>
-      </div>
-    </UISection>
+      </section>
 
-    <UISection v-if="project?.meta.gallery && project?.meta.gallery.length" title="Gallery" id="gallery" is-darker>
-      <UCarousel v-slot="{item}" :items="project?.meta.gallery as [] || []" data-aos="fade-left" :ui="{item: 'md:basis-1/2'}" dots :autoplay="{ delay: 6000 }">
-        <UModal class="w-full h-full" :fullscreen="true">
-          <img :src="item" :alt="'Gallery Image'" class="rounded-lg">
-          <template #body>
-            <div class="flex w-full h-full items-center justify-center">
-              <img :src="item" :alt="'Gallery Image'" class="rounded-lg w-fit h-fit">
-            </div>
-            
-          </template>
-        </UModal>
-        
-        
-      </UCarousel>
-    </UISection>
-
-  </div>
-
+      <section class="mt-16 flex flex-col items-start justify-between gap-6 rounded-xl bg-elevated p-8 sm:flex-row sm:items-center">
+        <h2 class="text-2xl font-bold text-highlighted">Need something similar?</h2>
+        <UButton to="/#contact" label="Discuss your project" size="xl"/>
+      </section>
+    </UContainer>
+  </article>
 </template>

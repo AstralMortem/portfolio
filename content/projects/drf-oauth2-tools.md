@@ -1,18 +1,20 @@
 ---
 title: drf-oauth2-tools
-description: A highly extensible Django REST Framework library for OAuth social login with customizable providers and handlers.
+description: Social login for Django REST Framework, with replaceable providers and callback handlers.
 date: 2025-07-10
 preview: /images/projects/drf-oauth2-tools/preview.png
 stack:
     - django
     - drf
-timeline: 1 months
-category: Web Development
+timeline: 1 month, 2025
+category: Open-source library
+kind: opensource
+order: 13
 repoUrl: https://github.com/AstralMortem/drf-oauth2-tools
     
 ---
 
-## ✨ Features
+## Features
 
 - 🔐 **Multiple OAuth Providers**: Google, Facebook, GitHub, Twitter out of the box
 - 🎛️ **Highly Customizable**: Custom providers, handlers, and response formats  
@@ -23,7 +25,7 @@ repoUrl: https://github.com/AstralMortem/drf-oauth2-tools
 - 🧪 **Well Tested**: Comprehensive test suite with high coverage
 - 📚 **Great Documentation**: Detailed docs with examples
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Installation
 
@@ -74,7 +76,7 @@ urlpatterns = [
 python manage.py migrate
 ```
 
-## 🎯 Usage
+## Usage
 
 ### API Endpoints
 
@@ -97,7 +99,7 @@ window.location.href = data.authorization_url;
 ```
 
 
-## 🔧 Advanced Configuration
+## Advanced Configuration
 
 ### Custom Callback Handler
 
@@ -145,7 +147,7 @@ OAUTH_PROVIDERS = {
 
 ```
 
-## 📋 Supported Providers
+## Supported Providers
 
 - **Google** - `google`
 - **Facebook** - `facebook` 
@@ -153,7 +155,7 @@ OAUTH_PROVIDERS = {
 - **Twitter** - `twitter`
 - **Custom providers** - Easy to add
 
-## 🔐 Supported Authentication Types
+## Supported Authentication Types
 
 - **JWT Tokens** (via `djangorestframework-simplejwt`) (DEFAULT)
 - **Django Sessions** 
@@ -161,17 +163,14 @@ OAUTH_PROVIDERS = {
 - **Custom handlers**
 
 
-## 📝 License
+## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Django REST Framework team
 - OAuth provider documentation
 - Contributors and users
-
----
-
 
 Made with ❤️ by [AstralMortem](https://github.com/AstralMortem)

@@ -2,30 +2,44 @@
 @import "@nuxt/ui";
 @plugin "@tailwindcss/typography";
 
-@layer components {
-    .section-title {
-      @apply text-3xl font-bold mb-8 text-neutral-800 dark:text-white relative;
-    }
-    .section-title::after {
-      @apply content-[''] absolute bottom-0 left-0 w-20 h-1 bg-primary;
-    }
-  }
+@theme static {
+  --font-sans: 'Instrument Sans', sans-serif;
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
 
- 
+:root {
+  /* teal-500, the Nuxt UI default shade, is too light for white button text */
+  --ui-primary: var(--ui-color-primary-700);
+}
 
-@layer utilities {
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
+}
 
-    .clip-hero-image {
- 
-      clip-path: polygon(
-        20% 10%, 80% 0%, 100% 40%,
-        90% 90%, 50% 100%, 10% 90%,
-        0% 50%
-      );
- 
-    }
- } 
-
-body{
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Spans of a request trace: each step starts where the previous one ended. */
+.trace-bar {
+  margin-left: calc(var(--i) / var(--n) * 100%);
+  width: calc(100% / var(--n));
+  transform-origin: left;
+  animation: trace-in .5s calc(var(--i) * .18s + .2s) ease-out backwards;
+}
+
+@keyframes trace-in {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .trace-bar { animation: none; }
 }

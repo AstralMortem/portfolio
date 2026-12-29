@@ -1,6 +1,6 @@
 ---
 title: RoarMotoroff
-description: Web site for selling auto parts in Ukraine
+description: Online auto-parts store where customers pick their car and see only the parts that fit.
 date: 2025-08-01
 preview: /images/projects/roarmotoroff/preview.png
 stack:
@@ -15,8 +15,11 @@ stack:
     - redis
     - celery
     - docker
-timeline: 3 months
-category: Web Development
+timeline: Feb to Sep 2025
+category: E-commerce
+kind: client
+order: 2
+role: Full Stack Engineer
 gallery:
     - /images/projects/roarmotoroff/1.png
     - /images/projects/roarmotoroff/2.png
@@ -26,7 +29,7 @@ gallery:
 
 ---
 
-## ⚙️ Key Features
+## Key Features
 
 - **Advanced Product Catalog**
   - Auto parts grouped by system (e.g., brake, engine, suspension).
@@ -40,6 +43,9 @@ gallery:
 - **Supplier Integration**
   - Sync stock and prices from multiple suppliers via scheduled Celery tasks.
   - Warehouse-based stock availability.
+
+- **Delivery**
+  - Nova Poshta integration: shipping cost, branch selection, shipment creation and tracking.
 
 - **Search & Navigation**
   - Full-text search with intelligent suggestions.
@@ -56,20 +62,10 @@ gallery:
 
 ---
 
-## 📦 Architecture Overview
+## Architecture Overview
 
 - **API-first design**: All frontend interactions go through a DRF-powered REST API.
 - **Stateless Nuxt frontend**: Enables deployment via CDN or SSR with SEO-friendly routing.
 - **Async processing with Celery + Redis**: Used for price syncing, email notifications, and long-running tasks.
-- **Scalable deployment-ready**: Docker-based setup with environment separation.
-
----
-
-## 📈 Future Enhancements
-
-- Payment gateway integration (e.g., LiqPay, Stripe).
-- Recommendation engine (cross-sell and upsell).
-- Multilingual and multi-currency support.
-- Telegram bot for price checks and alerts.
-
----
+- **Docker-based setup** with separate environments.
+- **Central logging** with Grafana, Loki and Promtail.

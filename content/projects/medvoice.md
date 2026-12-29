@@ -1,6 +1,6 @@
 ---
 title: MedVoice
-description: AI-powered medical transcription service
+description: Offline desktop app that transcribes and summarises patient consultations with local AI models.
 date: 2025-06-09
 preview: /images/projects/medvoice/preview.png
 stack:
@@ -14,8 +14,10 @@ stack:
     - typescript
     - tailwindcss
     - github actions
-timeline: 3 months
-category: Desktop Application
+timeline: 3 months, 2025
+category: Desktop app, bachelor thesis
+kind: product
+order: 7
 repoUrl: https://github.com/AstralMortem/med-voice
 gallery:
     - /images/projects/medvoice/1.png
@@ -25,13 +27,13 @@ gallery:
 
 ---
 
-## 🧠 Medical Speech Transcription System (Bachelor thesis)
+## Medical Speech Transcription System (Bachelor thesis)
 
 A **privacy-first, offline-ready system** for medical professionals that transcribes and summarizes patient consultations using **local AI models**. Designed to reduce documentation time and improve accuracy in medical records.
 
 ---
 
-## ⚙️ System Overview
+## System Overview
 
 This system consists of a **client-server architecture**, where:
 
@@ -40,10 +42,10 @@ This system consists of a **client-server architecture**, where:
 
 ---
 
-## 🧩 Key Features
+## Key Features
 
-* 🎤 **Real-time audio transcription** with [Whisper-rs](https://github.com/rustformers/whisper-rs)
-* ✍️ **LLM-based summarization** of transcripts via [Ollama-rs](https://github.com/ollama/ollama-rs)
+* 🎤 **Real-time audio transcription** with [Whisper-rs](https://github.com/tazz4843/whisper-rs)
+* ✍️ **LLM-based summarization** of transcripts via [Ollama-rs](https://github.com/pepperoni21/ollama-rs)
 * 🧩 **Modular architecture** using Service–Repository pattern
 * 🗄️ Secure **local database** for appointment records
 * 📦 Cross-platform GUI app with [Tauri](https://tauri.app/) and [NuxtJS](https://nuxt.com/)
@@ -52,7 +54,7 @@ This system consists of a **client-server architecture**, where:
 
 ---
 
-## 📦 Technologies Used
+## Technologies Used
 
 | Layer     | Stack                                      |
 | --------- | ------------------------------------------ |
@@ -63,7 +65,7 @@ This system consists of a **client-server architecture**, where:
 
 ---
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License.
 

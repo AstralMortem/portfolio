@@ -7,6 +7,7 @@ export default defineNuxtConfig({
 
   app:{
     head:{
+      htmlAttrs: { lang: 'en' },
       meta: [
         {name: 'freelancehunt', content: '923fc7950bd31ad'}
       ]
@@ -18,7 +19,6 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/image',
     '@nuxt/icon',
-    'nuxt-aos',
     '@nuxt/ui'
   ],
   css: ['~/assets/css/main.css'],

@@ -1,6 +1,6 @@
 <template>
   <UCard>
-    <UForm class="space-y-4" :schema="schema" :state="formState" @submit.prevent="handleSubmit">
+    <UForm class="space-y-4" :schema="schema" :state="formState" @submit="handleSubmit">
       <UFormField label="Name" name="name">
         <UInput v-model="formState.name" placeholder="Your name" class="w-full"/>
       </UFormField>
@@ -8,10 +8,10 @@
         <UInput v-model="formState.email" placeholder="your.email@example.com" class="w-full"/>
       </UFormField>
       <UFormField label="Subject" name="subject">
-        <UInput v-model="formState.subject" placeholder="What is regarding?" class="w-full"/>
+        <UInput v-model="formState.subject" placeholder="What is it about?" class="w-full"/>
       </UFormField>
       <UFormField label="Message" name="message">
-        <UTextarea v-model="formState.message" placeholder="Your message here." class="w-full"/>
+        <UTextarea v-model="formState.message" placeholder="What do you need built, and by when?" :rows="5" class="w-full"/>
       </UFormField>
       <UButton label="Send Message" type="submit" :loading="loading" size="xl"/>
     </UForm>
@@ -19,7 +19,6 @@
 </template>
 
 <script lang="ts" setup>
-import {  UButton, UFormField, UInput, UTextarea } from '#components';
 import type { FormSubmitEvent } from '@nuxt/ui';
 import { z } from 'zod';
 import emailjs from 'emailjs-com'
@@ -42,10 +41,10 @@ const reset = () => {
 
 
 const schema = z.object({
-  name: z.string(),
-  email: z.string().email(),
-  subject: z.string(),
-  message: z.string()
+  name: z.string().trim().min(1, 'Enter your name'),
+  email: z.string().email('Enter a valid email'),
+  subject: z.string().trim().min(1, 'Enter a subject'),
+  message: z.string().trim().min(1, 'Write a message')
 })
 
 type Schema = z.output<typeof schema>
@@ -63,26 +62,22 @@ const handleSubmit = async (e: FormSubmitEvent<Schema>) => {
     time: new Date().toDateString()
   }
 
-  emailjs.send('service_o6f13b7', 'template_xcxwewp', templateParams, 'vhhNnjQDO2_12TsYC')
+  await emailjs.send('service_o6f13b7', 'template_xcxwewp', templateParams, 'vhhNnjQDO2_12TsYC')
   .then(() => {
     toast.add({
-      title: "Successfuly send",
-      description: "Thank for your message",
+      title: "Message sent",
+      description: "Thank you, I will reply by email.",
       color: 'success'
     })
     reset()
   })
   .catch((error) => {
     toast.add({
-      title: "Error",
-      description: error.message || '',
+      title: "Message not sent",
+      description: error.text || 'Please write to chaliukvladyslav@gmail.com instead.',
       color: 'error'
     })
   })
   loading.value = false
 };
 </script>
-
-<style>
-
-</style>

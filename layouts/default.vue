@@ -1,7 +1,7 @@
 <template>
-  <div class="min-h-screen w-screen  bg-gray-50 scroll-smooth">
+  <div class="min-h-screen bg-default text-default">
     <NavHeader :menu-items="menuItems"/>
-    <main class="h-full w-full">
+    <main>
       <slot />
     </main>
     <NavFooter :menu-items="menuItems"/>
@@ -9,18 +9,11 @@
 </template>
 
 <script lang="ts" setup>
-const menuItems = ref([
-  {text: 'Home', link: '/'},
-  {text: 'About', link: '/#about'},
+const menuItems = [
+  {text: 'Services', link: '/#services'},
+  {text: 'Work', link: '/#projects'},
+  {text: 'Experience', link: '/#experience'},
   {text: 'Skills', link: '/#skills'},
-  {text: 'Projects', link: '/#projects'},
-  {text: 'Contact', link: '/#contact'}
-
-])
+  {text: 'About', link: '/#about'}
+]
 </script>
-
-<style>
-body{
-  scroll-behavior: smooth;
-}
-</style>

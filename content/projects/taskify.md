@@ -1,6 +1,6 @@
 ---
 title: Taskify
-description: Simple task manager
+description: Kanban-style team task manager with shared boards, roles and public read-only links.
 date: 2025-05-15
 preview: /images/projects/taskify/preview.svg
 stack:
@@ -11,10 +11,11 @@ stack:
     - nuxtjs
     - typescript
     - tailwindcss
-timeline: 2 months
-category: Web Development
+timeline: 2 months, 2025
+category: Full-stack web app
+kind: product
+order: 9
 repoUrl: https://github.com/AstralMortem/Taskify
-liveUrl: https://taskify-ua.up.railway.app/
 gallery:
     - /images/projects/taskify/1.png
     - /images/projects/taskify/2.png
@@ -23,7 +24,7 @@ gallery:
 
 ---
 
-Taskify is a collaborative task management service built with FastAPI for the backend and NuxtJS for the frontend, and deployed seamlessly on Railway. It is designed to help users organize their projects using a board-based structure inspired by Kanban.
+Taskify is a collaborative task management service built with FastAPI for the backend and NuxtJS for the frontend. It is designed to help users organize their projects using a board-based structure inspired by Kanban.
 
 ### Core Features:
 
