@@ -1,0 +1,9 @@
+# Describes the project for AutoDeploy: New project > GitHub reads this file.
+applications:
+  web:
+    build_strategy: static
+    build_command: yarn install --frozen-lockfile && yarn generate
+    static_output: .output/public
+    health_path: /
+    memory_mb: 64
+    domains: [vladyslavchaliuk.pp.ua]

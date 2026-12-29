@@ -1,7 +1,8 @@
 <script setup lang="ts">
 const route = useRoute()
-const { data: project } = await useAsyncData(route.path, () => {
-  return queryCollection('projects').path(route.path).first()
+const path = route.path.replace(/\/$/, '') // static hosts redirect to a trailing slash
+const { data: project } = await useAsyncData(path, () => {
+  return queryCollection('projects').path(path).first()
 })
 
 if (!project.value) {
@@ -32,7 +33,8 @@ useSeoMeta({
         <ProjectTrace :steps="project.flow"/>
       </div>
       <NuxtImg
-        v-else-if="project.preview" :src="project.preview" :alt="`${project.title} preview`" width="1400" format="webp"
+        v-else-if="project.preview" :src="project.preview" :alt="`${project.title} preview`" width="1400"
+        :format="project.preview.endsWith('.svg') ? undefined : 'webp'"
         class="mt-10 max-h-[32rem] w-full rounded-xl border border-default object-top"
         :class="project.gallery ? 'object-cover' : 'bg-white object-contain p-8'"/>
 
