@@ -17,8 +17,23 @@ export default defineContentConfig({
         flow: z.array(z.string()).optional(),
         stack: z.array(z.string()),
         gallery: z.array(z.string()).optional(),
+        result: z.string().optional(),
+        demo: z.enum(['match', 'load']).optional(),
+        demoData: z.boolean().optional(),
         repoUrl: z.string().optional(),
         docUrl: z.string().optional()
+      })
+    }),
+    // Only the translated fields; everything else comes from the English file with the same name.
+    projects_uk: defineCollection({
+      source: 'uk/projects/*.md',
+      type: 'page',
+      schema: z.object({
+        category: z.string(),
+        timeline: z.string(),
+        role: z.string().optional(),
+        result: z.string().optional(),
+        flow: z.array(z.string()).optional()
       })
     })
   }

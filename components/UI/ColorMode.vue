@@ -17,7 +17,7 @@ const isDark = computed({
       :icon="isDark ? 'i-lucide-moon' : 'i-lucide-sun'"
       color="neutral"
       variant="ghost"
-      :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+      :aria-label="isDark ? $t('nav.light') : $t('nav.dark')"
       class="cursor-pointer"
       @click="isDark = !isDark"
     />

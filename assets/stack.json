@@ -49,13 +49,6 @@
         "category": "backend"
     },
     {
-        "title": "Supabase",
-        "description": "Supabase is an open source Firebase alternative.",
-        "icon": "portfolio:supabase",
-        "link": "https://supabase.com/",
-        "category": "backend"
-    },
-    {
         "title": "Aiogram",
         "description": "A modern and fully asynchronous framework for Telegram Bot API written in Python using asyncio and aiohttp.",
         "icon": "portfolio:aiogram",
@@ -91,27 +84,6 @@
         "category": "frontend"
     },
     {
-        "title": "HTML",
-        "description": "HTML5 (Hypertext Markup Language 5) is a markup language used for structuring and presenting hypertext documents on the World Wide Web. It was the fifth and final major HTML version that is now a retired World Wide Web Consortium (W3C) recommendation.",
-        "icon": "portfolio:html",
-        "link": "https://www.w3.org/standards/history/html52/",
-        "category": "frontend"
-    },
-    {
-        "title": "CSS",
-        "description": "Cascading Style Sheets (CSS) is a style sheet language used for specifying the presentation and styling of a document written in a markup language such as HTML or XML (including XML dialects such as SVG, MathML or XHTML). CSS is a cornerstone technology of the World Wide Web, alongside HTML and JavaScript.",
-        "icon": "mdi:language-css3",
-        "link": "https://www.w3.org/TR/css/#css",
-        "category": "frontend"
-    },
-    {
-        "title": "JavaScript",
-        "description": "JavaScript, often abbreviated as JS, is a programming language and core technology of the World Wide Web, alongside HTML and CSS. Ninety-nine percent of websites use JavaScript on the client side for webpage behavior.",
-        "icon": "portfolio:js",
-        "link": "https://ecma-international.org/technical-committees/tc39/?tab=published-standards",
-        "category": "frontend"
-    },
-    {
         "title": "TypeScript",
         "description": "TypeScript is a strongly typed programming language that builds on JavaScript, giving you better tooling at any scale.",
         "icon": "portfolio:ts",
@@ -130,13 +102,6 @@
         "description": "PostgreSQL is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.",
         "icon": "portfolio:postgresql",
         "link": "https://www.postgresql.org/",
-        "category": "database"
-    },
-    {
-        "title": "MSSQLServer",
-        "description": "Microsoft SQL Server is a proprietary relational database management system developed by Microsoft using Structured Query Language (SQL).",
-        "icon": "portfolio:mssql",
-        "link": "https://www.microsoft.com/en-us/sql-server/sql-server-2019",
         "category": "database"
     },
     {
@@ -175,13 +140,6 @@
         "category": "ci/cd"
     },
     {
-        "title": "C++",
-        "description": "C++ is a high-level, general-purpose programming language created by Danish computer scientist Bjarne Stroustrup. ",
-        "icon": "portfolio:cpp",
-        "link": "https://isocpp.org/",
-        "category": "other"
-    },
-    {
         "title": "Rust",
         "description": "Rust is a multi-paradigm programming language designed for performance and safety, especially safe concurrency. It is syntactically similar to C++, but is designed to provide better memory safety while maintaining performance.",
         "icon": "mdi:language-rust",
@@ -210,32 +168,11 @@
         "category": "ai"
     },
     {
-        "title": "MySQL",
-        "description": null,
-        "icon": "mdi:database",
-        "link": "https://www.mysql.com/",
-        "category": "database"
-    },
-    {
-        "title": "MongoDB",
-        "description": null,
-        "icon": "mdi:leaf",
-        "link": "https://www.mongodb.com/",
-        "category": "database"
-    },
-    {
         "title": "RabbitMQ",
         "description": null,
         "icon": "mdi:rabbit",
         "link": "https://www.rabbitmq.com/",
         "category": "database"
-    },
-    {
-        "title": "Kubernetes",
-        "description": null,
-        "icon": "mdi:kubernetes",
-        "link": "https://kubernetes.io/",
-        "category": "ci/cd"
     },
     {
         "title": "AWS EC2",
@@ -277,6 +214,83 @@
         "description": null,
         "icon": "mdi:telescope",
         "link": "https://opentelemetry.io/",
+        "category": "observability"
+    },
+    {
+        "title": "RAG and vector search",
+        "description": null,
+        "icon": "mdi:vector-combine",
+        "link": null,
+        "category": "ai"
+    },
+    {
+        "title": "Structured outputs",
+        "description": null,
+        "icon": "mdi:code-json",
+        "link": null,
+        "category": "ai"
+    },
+    {
+        "title": "Langfuse",
+        "description": null,
+        "icon": "mdi:radar",
+        "link": "https://langfuse.com/",
+        "category": "ai"
+    },
+    {
+        "title": "Claude Code",
+        "description": null,
+        "icon": "mdi:console",
+        "link": "https://www.claude.com/product/claude-code",
+        "category": "ai"
+    },
+    {
+        "title": "asyncio",
+        "description": null,
+        "icon": "mdi:sync",
+        "link": "https://docs.python.org/3/library/asyncio.html",
+        "category": "backend"
+    },
+    {
+        "title": "Alembic",
+        "description": null,
+        "icon": "mdi:source-branch",
+        "link": "https://alembic.sqlalchemy.org/",
+        "category": "backend"
+    },
+    {
+        "title": "pytest",
+        "description": null,
+        "icon": "mdi:check-all",
+        "link": "https://docs.pytest.org/",
+        "category": "backend"
+    },
+    {
+        "title": "Oracle",
+        "description": null,
+        "icon": "mdi:database-outline",
+        "link": "https://www.oracle.com/database/",
+        "category": "database"
+    },
+    {
+        "title": "Nginx",
+        "description": null,
+        "icon": "mdi:server",
+        "link": "https://nginx.org/",
+        "category": "ci/cd"
+    },
+    {
+        "title": "Traefik",
+        "description": null,
+        "icon": "mdi:call-split",
+        "link": "https://traefik.io/",
+        "category": "ci/cd"
+    },
+    {
+        "title": "Sentry",
+        "description": null,
+        "icon": "mdi:bug-outline",
+        "link": "https://sentry.io/",
         "category": "observability"
     }
 ]

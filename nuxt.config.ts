@@ -1,5 +1,7 @@
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const siteUrl = 'https://vladyslavchaliuk.onrender.com'
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
@@ -7,7 +9,6 @@ export default defineNuxtConfig({
 
   app:{
     head:{
-      htmlAttrs: { lang: 'en' },
       meta: [
         {name: 'freelancehunt', content: '923fc7950bd31ad'}
       ]
@@ -19,8 +20,23 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/image',
     '@nuxt/icon',
-    '@nuxt/ui'
+    '@nuxt/ui',
+    '@nuxtjs/i18n'
   ],
+  runtimeConfig: { public: { siteUrl } },
+  experimental: { viewTransition: true },
+  nitro: { prerender: { routes: ['/sitemap.xml'] } },
+  // English at /, Ukrainian at /uk. No redirect by browser language: search engines and shared links get the page they asked for.
+  i18n: {
+    baseUrl: siteUrl,
+    defaultLocale: 'en',
+    strategy: 'prefix_except_default',
+    detectBrowserLanguage: false,
+    locales: [
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+      { code: 'uk', language: 'uk-UA', name: 'Українська', file: 'uk.json' }
+    ]
+  },
   css: ['~/assets/css/main.css'],
   icon:{
     customCollections: [{

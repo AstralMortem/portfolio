@@ -1,19 +1,19 @@
 <template>
   <UCard>
     <UForm class="space-y-4" :schema="schema" :state="formState" @submit="handleSubmit">
-      <UFormField label="Name" name="name">
-        <UInput v-model="formState.name" placeholder="Your name" class="w-full"/>
+      <UFormField :label="$t('form.name')" name="name">
+        <UInput v-model="formState.name" :placeholder="$t('form.nameHint')" class="w-full"/>
       </UFormField>
-      <UFormField label="Email" name="email">
-        <UInput v-model="formState.email" placeholder="your.email@example.com" class="w-full"/>
+      <UFormField :label="$t('form.email')" name="email">
+        <UInput v-model="formState.email" :placeholder="$t('form.emailHint')" class="w-full"/>
       </UFormField>
-      <UFormField label="Subject" name="subject">
-        <UInput v-model="formState.subject" placeholder="What is it about?" class="w-full"/>
+      <UFormField :label="$t('form.subject')" name="subject">
+        <UInput v-model="formState.subject" :placeholder="$t('form.subjectHint')" class="w-full"/>
       </UFormField>
-      <UFormField label="Message" name="message">
-        <UTextarea v-model="formState.message" placeholder="What do you need built, and by when?" :rows="5" class="w-full"/>
+      <UFormField :label="$t('form.message')" name="message">
+        <UTextarea v-model="formState.message" :placeholder="$t('form.messageHint')" :rows="5" class="w-full"/>
       </UFormField>
-      <UButton label="Send Message" type="submit" :loading="loading" size="xl"/>
+      <UButton :label="$t('form.send')" type="submit" :loading="loading" size="xl"/>
     </UForm>
   </UCard>
 </template>
@@ -40,11 +40,12 @@ const reset = () => {
 }
 
 
+const { t } = useI18n()
 const schema = z.object({
-  name: z.string().trim().min(1, 'Enter your name'),
-  email: z.string().email('Enter a valid email'),
-  subject: z.string().trim().min(1, 'Enter a subject'),
-  message: z.string().trim().min(1, 'Write a message')
+  name: z.string().trim().min(1, t('form.nameError')),
+  email: z.string().email(t('form.emailError')),
+  subject: z.string().trim().min(1, t('form.subjectError')),
+  message: z.string().trim().min(1, t('form.messageError'))
 })
 
 type Schema = z.output<typeof schema>
@@ -65,16 +66,16 @@ const handleSubmit = async (e: FormSubmitEvent<Schema>) => {
   await emailjs.send('service_o6f13b7', 'template_xcxwewp', templateParams, 'vhhNnjQDO2_12TsYC')
   .then(() => {
     toast.add({
-      title: "Message sent",
-      description: "Thank you, I will reply by email.",
+      title: t('form.sent'),
+      description: t('form.sentText'),
       color: 'success'
     })
     reset()
   })
-  .catch((error) => {
+  .catch(() => {
     toast.add({
-      title: "Message not sent",
-      description: error.text || 'Please write to chaliukvladyslav@gmail.com instead.',
+      title: t('form.failed'),
+      description: t('form.failedText', { email: 'chaliukvladyslav@gmail.com' }),
       color: 'error'
     })
   })

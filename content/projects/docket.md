@@ -1,24 +1,27 @@
 ---
 title: Docket
-description: Multi-tenant SaaS where each company designs its own forms, departments and approval workflows without code.
+description: SaaS where each company designs its own forms, departments and approval workflows without code.
 date: 2026-12-29
 kind: product
-order: 6
-timeline: Nov 2026 to present
+order: 5
+preview: /images/projects/docket/overview.webp
+demoData: true
+gallery: [/images/projects/docket/requests.webp, /images/projects/docket/request.webp, /images/projects/docket/workflow.webp, /images/projects/docket/form.webp]
+stack: [fastapi, python, langchain, langfuse, postgresql, sqlalchemy, redis, celery, rabbitmq, nuxtjs]
 category: SaaS product
-flow: [Form builder, Workflow graph, Route rules, Automations, Audit log]
-stack: [fastapi, python, postgresql, sqlalchemy, redis, celery, rabbitmq, nuxtjs, langchain]
+timeline: November 2026 – present
+result: 1,000+ automated tests.
+flow: [Form builder, Workflow, Route rules, Automations, Audit log]
 ---
 
 ## What it does
 
-Companies configure their own departments, request types, forms and workflows. One engine then runs every request through that configuration, so a new process needs no code change.
+Companies set up their own departments, request types, forms and workflows. One engine then runs every request through that setup, so a new process needs no code change.
 
 ## How it is built
 
-- **Tenant isolation in the database.** PostgreSQL row-level security separates companies, in addition to the checks in the application.
-- **Published versions never change.** Running requests stay on the workflow version they started with, and can be migrated on purpose.
-- **Clean architecture with CQRS.** Business rules do not depend on the web framework or the database.
-- **AI assist.** Fills a form from an uploaded document and writes a short brief of a request. Each company can switch it off.
+- **Companies are separated in the database.** PostgreSQL row-level security backs up the checks in the application.
+- **Published versions never change.** Running requests stay on the workflow they started with, and can be moved on purpose.
+- **AI that helps with forms.** LangChain fills a form from an uploaded document and writes a short brief of a request. There are safeguards against instructions hidden in documents, Langfuse records every call, and each company can switch AI off.
 
 The source code is private. I am happy to walk through the architecture on a call.

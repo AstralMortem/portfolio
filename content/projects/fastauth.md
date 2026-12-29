@@ -1,16 +1,17 @@
 ---
 title: fastapi-fastauth
-description: Authentication and authorization for FastAPI with JWT, Redis or database tokens, roles and OAuth2.
+description: "Ready-to-use authentication for FastAPI: tokens, roles, OAuth2 and two-factor login."
 date: 2026-12-29
 preview: /images/projects/fastauth/preview.png
 kind: opensource
 order: 10
-timeline: 2025 to present
-category: Open-source library
-flow: [Request, Read token, Load user, Check role, Your endpoint]
-stack: [fastapi, python, sqlalchemy, redis]
+stack: [fastapi, python, sqlalchemy, redis, pytest]
 repoUrl: https://github.com/AstralMortem/fastapi-fastauth
 docUrl: https://astralmortem.github.io/fastapi-fastauth/
+category: Open-source library
+timeline: December 2024 – present
+result: 10 releases, 125 tests, 90% coverage.
+flow: [Request, Read token, Load user, Check role, Your endpoint]
 ---
 
 ## What it does
@@ -22,9 +23,10 @@ pip install fastapi-fastauth
 ```
 
 - **Tokens** stored as JWT, in Redis or in the database
+- **Detection of stolen refresh tokens**
+- **Two-factor login**
 - **Role-based access control** for endpoints
 - **OAuth2** sign-in with external providers
-- **Ready-made routes** for the authentication endpoints
 
 ## Version 2
 

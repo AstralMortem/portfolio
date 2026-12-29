@@ -1,6 +1,6 @@
 <template>
   <UButton
-    :label="stack.title" :leading-icon="stack.icon" :to="stack.link || undefined" target="_blank"
+    :label="stack.title" :leading-icon="stack.icon" :to="stack.link || undefined" :target="stack.link ? '_blank' : undefined" :as="stack.link ? undefined : 'span'"
     variant="outline" color="neutral" size="sm"/>
 </template>
 

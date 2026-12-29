@@ -4,12 +4,13 @@ description: An anonymous distributed file system for the I2P network. I wrote t
 date: 2026-12-11
 kind: opensource
 order: 12
-timeline: 2026
-category: Protocol design, Rust
-flow: [Split file, Encrypt chunks, Announce, Fetch over I2P, Verify]
 stack: [rust]
 repoUrl: https://github.com/AstralMortem/i2pfs-rs
 docUrl: https://astralmortem.github.io/i2pfs-spec/
+category: Protocol design, Rust
+timeline: 2026
+result: 180+ tests.
+flow: [Split file, Encrypt chunks, Announce, Fetch over I2P, Verify]
 ---
 
 ## What it is

@@ -1,0 +1,241 @@
+{
+  "name": "Vladyslav Chaliuk",
+  "nav": {
+    "projects": "Work",
+    "experience": "Experience",
+    "skills": "Skills",
+    "about": "About",
+    "contact": "Contact",
+    "main": "Main",
+    "footer": "Footer",
+    "skip": "Skip to content",
+    "open": "Open menu",
+    "close": "Close menu",
+    "light": "Switch to light theme",
+    "dark": "Switch to dark theme"
+  },
+  "footer": {
+    "place": "Kyiv, Ukraine"
+  },
+  "seo": {
+    "title": "Vladyslav Chaliuk | Python Backend Engineer (AI / LLM)",
+    "description": "Python backend engineer building FastAPI products with LLM features: document extraction, matching, payments and monitoring. Kyiv, remote, available January 2027."
+  },
+  "hero": {
+    "badge": "Available January 2027, remote",
+    "title": "I build AI backends that hold up under load",
+    "lead": "Python backend engineer in Kyiv. I turn LLM features into products people can rely on, with FastAPI, PostgreSQL and AWS, and I cover the whole path from architecture to monitoring.",
+    "work": "See my work",
+    "cv": "Download CV"
+  },
+  "match": {
+    "title": "Try it: match a request to a catalogue",
+    "pick": "Choose a request",
+    "protection": "Minimum protection",
+    "use": {
+      "office": "Office",
+      "warehouse": "Warehouse",
+      "outdoor": "Street"
+    },
+    "line": "Light for: {use}, {lumens} lm, {cct} K, at least",
+    "rejected": "rejected",
+    "fits": "Fits:",
+    "differs": "Does not fit:",
+    "reason": {
+      "ip": "IP{have}",
+      "lumens": "{have} lm",
+      "cct": "{have} K"
+    },
+    "caption": "A small demo with invented products. The real system matches 300 rows against 35,000 products in about 2 minutes.",
+    "link": "Read the case"
+  },
+  "facts": [
+    {
+      "value": "300 × 35,000",
+      "text": "request rows matched against catalogue products in about 2 minutes"
+    },
+    {
+      "value": "3 products",
+      "text": "from my latest role are used by clients"
+    },
+    {
+      "value": "2,400+",
+      "text": "automated tests in the backend of a fitness club app"
+    },
+    {
+      "value": "50 → 500",
+      "text": "push notifications per minute after a rebuild"
+    }
+  ],
+  "load": {
+    "heading": "100 people open the app at once",
+    "lead": "The fitness club's app talks to an Oracle database, and its connection pool could freeze under load. Send the requests and watch the same moment before and after my fix.",
+    "send": "Send {count} requests",
+    "count": "Number of requests",
+    "sec": "s",
+    "before": "Before",
+    "after": "After the fix",
+    "ok": "{ok} of {count} succeed",
+    "slowest": "Slowest response: {seconds} s",
+    "done": "{count} requests sent. Before the fix {before} succeeded, after it {after}.",
+    "caption": "These totals come from a load simulation that ran the real connection pool code against a stand-in database, not live traffic. The order of the dots is only an illustration."
+  },
+  "work": {
+    "client": "Client work",
+    "clientLead": "Systems built for real businesses, from car parts to a fitness club.",
+    "product": "My own products",
+    "productLead": "What I build when I choose the problem myself.",
+    "opensource": "Open source",
+    "opensourceLead": "Libraries I maintain, including packages on PyPI that anyone can install and read.",
+    "preview": "{title} interface",
+    "read": "Read the case",
+    "github": "More on GitHub",
+    "pypi": "Also on PyPI:"
+  },
+  "services": {
+    "title": "What I can do for you",
+    "lead": "I can own a backend from the first design to production, or join a team that already has one.",
+    "items": [
+      {
+        "icon": "mdi:robot-outline",
+        "title": "AI features in real products",
+        "text": "Data extraction from documents, search over your own content and tool integrations, with checked output and known costs."
+      },
+      {
+        "icon": "mdi:server-network",
+        "title": "APIs for web and mobile apps",
+        "text": "Sign-in, payments, bookings, notifications and connections to systems you already use."
+      },
+      {
+        "icon": "mdi:sitemap-outline",
+        "title": "SaaS for many companies",
+        "text": "Roles, configurable workflows and strict separation of each customer's data."
+      },
+      {
+        "icon": "mdi:chart-line",
+        "title": "Deployment and monitoring",
+        "text": "Docker, AWS and GitHub Actions, with dashboards and alerts that show what went wrong and where."
+      }
+    ]
+  },
+  "experience": {
+    "title": "Experience",
+    "jobs": [
+      {
+        "period": "July – December 2026",
+        "role": "Lead Backend Engineer",
+        "company": "Qubiko",
+        "points": [
+          "Built an AI service that turns PDF specifications into quotes: Claude reads the tables, a matching engine ranks products and explains every choice.",
+          "Made long AI jobs safe to retry. A refusal or rate limit fails one table, not the whole document.",
+          "Led the backend of a fitness club app: bookings, memberships, and payments that release the hold if a step fails.",
+          "Created the shared monitoring for four backends, with 12 alert rules that report to Telegram."
+        ]
+      },
+      {
+        "period": "November 2025 – May 2026",
+        "role": "Open-source development",
+        "company": "Independent",
+        "points": [
+          "Released three Python packages on PyPI: sqlalchemy-repository, i2psam and pyside6-settings.",
+          "Published a FastAPI project template with async SQLAlchemy, migrations and Docker."
+        ]
+      },
+      {
+        "period": "February – September 2025, returned in 2026",
+        "role": "Full Stack Engineer",
+        "company": "RoarMotoroff",
+        "points": [
+          "Built an online car parts store from database design to deployment.",
+          "Connected Nova Poshta delivery and automated stock updates.",
+          "Came back in 2026 to move payments to LiqPay and add tracing."
+        ]
+      },
+      {
+        "period": "April 2024 – February 2025",
+        "role": "Python Developer",
+        "company": "Self-employed",
+        "points": [
+          "Built a Telegram platform that monitors channels, analyses posts with LLMs and drafts replies.",
+          "Published the first release of fastapi-fastauth."
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "title": "Skills",
+    "backend": "Backend",
+    "ai": "AI",
+    "database": "Data and messaging",
+    "cloud": "Cloud and DevOps",
+    "observability": "Monitoring",
+    "frontend": "Frontend"
+  },
+  "about": {
+    "title": "About me",
+    "photo": "Vladyslav Chaliuk at a desk",
+    "text": [
+      "I have worked with Python commercially since 2024. I like knowing how a system behaves once it is live, so I add logs, metrics and traces along with the code, and I measure before I say something is faster.",
+      "I use Claude Code every day and build my own skills for it. The architecture, the review and the responsibility for every commit stay with me."
+    ],
+    "facts": [
+      {
+        "name": "Start",
+        "value": "January 2027"
+      },
+      {
+        "name": "Work format",
+        "value": "Remote, from Kyiv"
+      },
+      {
+        "name": "Languages",
+        "value": "English B2, Ukrainian and Russian native"
+      },
+      {
+        "name": "Education",
+        "value": "Bachelor's in Computer Science, NULES of Ukraine, 2021 – 2025"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Hiring, or need something built?",
+    "lead": "Send a few sentences about the role or the project. I will reply by email.",
+    "email": "Prefer email?",
+    "copy": "Copy email",
+    "copied": "Email copied"
+  },
+  "form": {
+    "name": "Name",
+    "nameHint": "Your name",
+    "nameError": "Enter your name",
+    "email": "Email",
+    "emailHint": "you{'@'}example.com",
+    "emailError": "Enter a valid email",
+    "subject": "Subject",
+    "subjectHint": "What is it about?",
+    "subjectError": "Enter a subject",
+    "message": "Message",
+    "messageHint": "The role, or what you need built and by when",
+    "messageError": "Write a message",
+    "send": "Send message",
+    "sent": "Message sent",
+    "sentText": "Thank you, I will reply by email.",
+    "failed": "Message not sent",
+    "failedText": "Please write to {email} instead."
+  },
+  "project": {
+    "all": "All projects",
+    "role": "My role",
+    "timeline": "Timeline",
+    "stack": "Built with",
+    "code": "Source code",
+    "docs": "Documentation",
+    "screens": "Screenshots",
+    "demoData": "Screens use invented demo data.",
+    "screen": "{title}, screen {n}",
+    "next": "Next project",
+    "cta": "Want to talk about something similar?",
+    "contact": "Get in touch",
+    "missing": "Project not found"
+  }
+}

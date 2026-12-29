@@ -2,19 +2,28 @@
 @import "@nuxt/ui";
 @plugin "@tailwindcss/typography";
 
+/* All three fonts have Ukrainian letters. */
 @theme static {
-  --font-sans: 'Instrument Sans', sans-serif;
-  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-sans: 'Onest', sans-serif;
+  --font-display: 'Geologica', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
 :root {
-  /* teal-500, the Nuxt UI default shade, is too light for white button text */
   --ui-primary: var(--ui-color-primary-700);
+  --ui-success: var(--ui-color-success-700);
+  --ui-error: var(--ui-color-error-600);
 }
 
 .dark {
-  --ui-primary: var(--ui-color-primary-400);
+  --ui-primary: var(--color-yellow-300);
+  --ui-success: var(--ui-color-success-400);
+  --ui-error: var(--ui-color-error-400);
+  --ui-bg: #0a1022;
+  --ui-bg-muted: #0e162d;
+  --ui-bg-elevated: #16203d;
+  --ui-bg-accented: #243052;
+  --ui-border: #202b4b;
 }
 
 html {
@@ -24,6 +33,7 @@ html {
 
 h1, h2, h3 {
   font-family: var(--font-display);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -35,11 +45,64 @@ h1, h2, h3 {
   animation: trace-in .5s calc(var(--i) * .18s + .2s) ease-out backwards;
 }
 
-@keyframes trace-in {
-  from { transform: scaleX(0); }
+.rise { animation: rise .7s calc(var(--i, 0) * .09s) cubic-bezier(.2, .8, .2, 1) backwards; }
+
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse-out 2s ease-out infinite;
 }
+
+/* Scroll-driven motion. Browsers without it show everything in place. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  .trace-scroll .trace-bar {
+    animation: trace-in linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover calc(25% + var(--i) * 5%);
+  }
+  .shot-pan {
+    animation: shot-pan linear both;
+    animation-timeline: view();
+  }
+  .line-draw {
+    transform-origin: top;
+    animation: line-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 40% exit 20%;
+  }
+  .read-progress {
+    transform-origin: left;
+    animation: trace-in linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .read-progress { display: none; }
+}
+
+@keyframes trace-in { from { transform: scaleX(0); } }
+@keyframes line-draw { from { transform: scaleY(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(1.75rem); } }
+@keyframes shot-pan { from { transform: translateY(1.5rem) scale(1.04); } to { transform: translateY(-1rem) scale(1.04); } }
+@keyframes pulse-out { to { opacity: 0; transform: scale(3); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .trace-bar { animation: none; }
+  .trace-bar, .trace-scroll .trace-bar, .rise, .reveal, .shot-pan, .line-draw, .pulse-dot::after { animation: none; }
+  .pulse-dot::after { content: none; }
+  .read-progress { display: none; }
+}
+
+@media print {
+  .reveal, .rise { animation: none; }
 }

@@ -4,12 +4,13 @@ description: FastAPI-style dependency injection for Telegram bots built with aio
 date: 2026-10-24
 kind: opensource
 order: 11
-timeline: 2025 to present
-category: Open-source library
-flow: [Telegram update, Resolve dependencies, Handler, Cleanup]
-stack: [python, aiogram, fastapi]
+stack: [python, aiogram, fastapi, pytest]
 repoUrl: https://github.com/AstralMortem/aiogram-dependency
 docUrl: https://pypi.org/project/aiogram-dependency/
+category: Open-source library
+timeline: 2025 – present
+result: 99% test coverage.
+flow: [Telegram update, Resolve dependencies, Handler, Cleanup]
 ---
 
 ## What it does

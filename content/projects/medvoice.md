@@ -3,70 +3,25 @@ title: MedVoice
 description: Offline desktop app that transcribes and summarises patient consultations with local AI models.
 date: 2025-06-09
 preview: /images/projects/medvoice/preview.png
-stack:
-    - fastapi
-    - python
-    - postgresql
-    - sqlalchemy
-    - tauri
-    - rust
-    - nuxtjs
-    - typescript
-    - tailwindcss
-    - github actions
-timeline: 3 months, 2025
-category: Desktop app, bachelor thesis
 kind: product
-order: 7
+order: 8
+stack: [tauri, rust, fastapi, python, postgresql, sqlalchemy, nuxtjs, typescript, tailwindcss, github actions]
 repoUrl: https://github.com/AstralMortem/med-voice
-gallery:
-    - /images/projects/medvoice/1.png
-    - /images/projects/medvoice/2.png
-    - /images/projects/medvoice/4.png
-    - /images/projects/medvoice/3.png
-
+gallery: [/images/projects/medvoice/1.png, /images/projects/medvoice/2.png, /images/projects/medvoice/4.png, /images/projects/medvoice/3.png]
+category: Desktop app, bachelor's thesis
+timeline: 3 months, 2025
+result: Recordings never leave the computer.
 ---
 
-## Medical Speech Transcription System (Bachelor thesis)
+## The problem
 
-A **privacy-first, offline-ready system** for medical professionals that transcribes and summarizes patient consultations using **local AI models**. Designed to reduce documentation time and improve accuracy in medical records.
+Doctors spend a lot of time writing down what was said. Patient conversations are private, so sending them to a cloud service is not an option.
 
----
+## How it works
 
-## System Overview
+The app records the consultation, turns speech into text and writes a summary, all on the same computer.
 
-This system consists of a **client-server architecture**, where:
-
-* **Backend** (Python + FastAPI) serves only as a bridge to the local database (PostgreSQL).
-* **Frontend** (NuxtJS + TailwindCSS + Tauri) handles the **voice capture**, **ASR transcription (Whisper-rs)**, and **LLM summarization (Ollama-rs)** entirely on the client side.
-
----
-
-## Key Features
-
-* 🎤 **Real-time audio transcription** with [Whisper-rs](https://github.com/tazz4843/whisper-rs)
-* ✍️ **LLM-based summarization** of transcripts via [Ollama-rs](https://github.com/pepperoni21/ollama-rs)
-* 🧩 **Modular architecture** using Service–Repository pattern
-* 🗄️ Secure **local database** for appointment records
-* 📦 Cross-platform GUI app with [Tauri](https://tauri.app/) and [NuxtJS](https://nuxt.com/)
-* 🧪 Integrated **unit and integration tests** with Pytest
-* 🔁 CI/CD via GitHub Actions
-
----
-
-## Technologies Used
-
-| Layer     | Stack                                      |
-| --------- | ------------------------------------------ |
-| Backend   | Python, FastAPI, SQLAlchemy, PostgreSQL    |
-| Frontend  | NuxtJS, Nuxt UI, TailwindCSS, Tauri        |
-| AI Models | Whisper-rs, Ollama-rs                      |
-| DevOps    | GitHub Actions, PyInstaller, Tauri Builder |
-
----
-
-## License
-
-This project is licensed under the MIT License.
-
----
+- **Speech to text** with Whisper, through [whisper-rs](https://github.com/tazz4843/whisper-rs)
+- **Summaries** from a local language model, through [ollama-rs](https://github.com/pepperoni21/ollama-rs)
+- **Appointment records** in a local PostgreSQL database, behind a small FastAPI service
+- **Desktop interface** built with [Tauri](https://tauri.app/) and Nuxt

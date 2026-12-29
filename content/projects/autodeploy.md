@@ -1,15 +1,19 @@
 ---
 title: AutoDeploy
-description: A self-hosted Heroku-style platform. Connect a GitHub repository and it builds, runs and serves the app on your own server.
+description: A self-hosted Heroku-style platform. Connect a GitHub repository, and it builds and runs the app on your own server.
 date: 2026-12-29
 kind: product
-order: 5
-timeline: December 2026, early version
-category: Developer platform
-flow: [Git push, Isolated build, Container, Domain and HTTPS, Logs and metrics]
-stack: [fastapi, python, postgresql, nuxtjs, docker, github, grafana, opentelemetry]
+order: 6
+preview: /images/projects/autodeploy/deployments.webp
+demoData: true
+gallery: [/images/projects/autodeploy/deployments.webp, /images/projects/autodeploy/log.webp, /images/projects/autodeploy/overview.webp, /images/projects/autodeploy/catalog.webp]
+stack: [fastapi, python, mcp servers, postgresql, nuxtjs, docker, traefik, grafana, opentelemetry]
 repoUrl: https://github.com/AstralMortem/AutoDeploy
 docUrl: https://astralmortem.github.io/AutoDeploy/
+category: Developer platform
+timeline: December 2026, early version
+result: AI assistants can deploy apps and read logs through MCP.
+flow: [Git push, Isolated build, Health check, Domain and HTTPS, Logs and metrics]
 ---
 
 ## What it does

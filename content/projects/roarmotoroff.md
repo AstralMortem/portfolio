@@ -1,71 +1,29 @@
 ---
 title: RoarMotoroff
-description: Online auto-parts store where customers pick their car and see only the parts that fit.
-date: 2025-08-01
+description: Online car parts store where customers pick their car and see only the parts that fit.
+date: 2026-12-25
 preview: /images/projects/roarmotoroff/preview.png
-stack:
-    - django
-    - python
-    - postgresql
-    - drf
-    - nuxtjs
-    - typescript
-    - tailwindcss
-    - github actions
-    - redis
-    - celery
-    - docker
-timeline: Feb to Sep 2025
-category: E-commerce
 kind: client
-order: 2
+order: 4
+gallery: [/images/projects/roarmotoroff/1.png, /images/projects/roarmotoroff/2.png, /images/projects/roarmotoroff/4.png, /images/projects/roarmotoroff/3.png]
+stack: [django, drf, python, postgresql, redis, celery, nuxtjs, typescript, tailwindcss, docker, github actions, opentelemetry]
+category: E-commerce
+timeline: February – September 2025, returned in 2026
 role: Full Stack Engineer
-gallery:
-    - /images/projects/roarmotoroff/1.png
-    - /images/projects/roarmotoroff/2.png
-    - /images/projects/roarmotoroff/4.png
-    - /images/projects/roarmotoroff/3.png
-
-
+result: Built end to end, from database design to deployment.
 ---
 
-## Key Features
+## The problem
 
-- **Advanced Product Catalog**
-  - Auto parts grouped by system (e.g., brake, engine, suspension).
-  - Categories and subcategories with filtering by car make, model, and modification.
-  - Real-time product availability and pricing.
+A car part either fits or it does not. Customers need to choose their car once and stop checking compatibility by hand.
 
-- **Car Fitment System**
-  - Users can select their vehicle and view only compatible parts.
-  - Car compatibility powered by relational models and filters.
+## What I built
 
-- **Supplier Integration**
-  - Sync stock and prices from multiple suppliers via scheduled Celery tasks.
-  - Warehouse-based stock availability.
+- **A catalog that knows cars**, searchable by make, model, generation and configuration
+- **Orders, stock and customer accounts**, including a garage for saved cars
+- **Nova Poshta delivery**: shipping cost, branch choice, shipment creation and tracking
+- **Automatic updates** of the catalog, stock and notifications, running in the background with Celery
 
-- **Delivery**
-  - Nova Poshta integration: shipping cost, branch selection, shipment creation and tracking.
+## Coming back in 2026
 
-- **Search & Navigation**
-  - Full-text search with intelligent suggestions.
-  - Faceted filters (brand, price, compatibility).
-
-- **User System**
-  - Authentication (email and phone).
-  - Saved vehicles (garage) for personalized browsing.
-  - Order history and tracking.
-
-- **Admin & Management**
-  - Django admin for product, order, and user management.
-  - Background syncing logs and error reporting.
-
----
-
-## Architecture Overview
-
-- **API-first design**: All frontend interactions go through a DRF-powered REST API.
-- **Stateless Nuxt frontend**: Enables deployment via CDN or SSR with SEO-friendly routing.
-- **Async processing with Celery + Redis**: Used for price syncing, email notifications, and long-running tasks.
-- **Docker-based setup** with separate environments.
-- **Central logging** with Grafana, Loki and Promtail.
+I returned to move payments to LiqPay and to add OpenTelemetry tracing and metrics.
