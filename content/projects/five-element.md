@@ -5,6 +5,9 @@ date: 2026-12-27
 kind: client
 order: 2
 demo: load
+preview: /images/projects/five-element/cover.webp
+designScreens: true
+gallery: [/images/projects/five-element/schedule.webp, /images/projects/five-element/class.webp, /images/projects/five-element/court.webp, /images/projects/five-element/checkout.webp, /images/projects/five-element/payment.webp, /images/projects/five-element/membership.webp]
 stack: [fastapi, python, postgresql, oracle, sqlalchemy, redis, celery, docker, pytest]
 category: Mobile app backend
 timeline: July – December 2026

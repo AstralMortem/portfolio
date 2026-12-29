@@ -20,6 +20,7 @@ export default defineContentConfig({
         result: z.string().optional(),
         demo: z.enum(['match', 'load']).optional(),
         demoData: z.boolean().optional(),
+        designScreens: z.boolean().optional(), // phone screens of a design I did not make
         repoUrl: z.string().optional(),
         docUrl: z.string().optional()
       })

@@ -16,6 +16,6 @@ const links = [{
 }, {
   icon: 'mdi:instagram',
   label: 'Instagram',
-  link: 'https://www.instagram.com/mamkin_muzikant'
+  link: 'https://www.instagram.com/vlxdyslxvv'
 }]
 </script>

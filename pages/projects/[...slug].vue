@@ -81,9 +81,10 @@ useSeoMeta({
       <section v-if="project.gallery?.length" class="mt-16">
         <h2 class="text-2xl font-bold text-highlighted">{{ $t('project.screens') }}</h2>
         <p v-if="project.demoData" class="mt-1 text-muted">{{ $t('project.demoData') }}</p>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <p v-if="project.designScreens" class="mt-1 text-muted">{{ $t('project.designScreens') }}</p>
+        <div class="mt-6 grid gap-4" :class="project.designScreens ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6' : 'sm:grid-cols-2'">
           <a v-for="(image, i) in project.gallery" :key="image" :href="image" target="_blank" class="reveal overflow-hidden rounded-xl border border-default hover:border-primary">
-            <NuxtImg :src="image" :alt="$t('project.screen', { title: project.title, n: i + 1 })" width="900" format="webp" loading="lazy" class="aspect-video w-full object-cover object-left-top"/>
+            <NuxtImg :src="image" :alt="$t('project.screen', { title: project.title, n: i + 1 })" width="900" format="webp" loading="lazy" class="w-full object-cover object-left-top" :class="project.designScreens ? 'aspect-[426/923]' : 'aspect-video'"/>
           </a>
         </div>
       </section>
